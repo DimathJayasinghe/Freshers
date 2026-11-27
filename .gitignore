@@ -1,0 +1,30 @@
+# Secrets: never commit (see docs/04-cms-backend-and-access.md §4)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build output
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local uploads (dev media lives in the database + /media; production uses Cloudinary/S3)
+app/media/
+
+# Tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Editors / OS / tools
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vercel
+.claude/settings.local.json
+npm-debug.log*

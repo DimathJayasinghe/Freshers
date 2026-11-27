@@ -1,0 +1,43 @@
+import { z } from 'zod'
+
+import { parseAllowedDomains } from './lib/studentEmail'
+
+/**
+ * Validated environment variables. The app refuses to start with missing or weak
+ * values (docs/04 §4.3). Skipped during `next build` so CI can build without secrets.
+ */
+const schema = z.object({
+  DATABASE_URL: z.string().min(1, 'is required (see .env.example)'),
+  PAYLOAD_SECRET: z.string().min(32, 'must be at least 32 random characters'),
+  NEXT_PUBLIC_SITE_URL: z.string().default('http://localhost:3000'),
+  ALLOWED_EMAIL_DOMAINS: z.string().default('stu.ucsc.cmb.ac.lk,ucsc.cmb.ac.lk'),
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM_ADDRESS: z.string().default('pahasara@ucsc.cmb.ac.lk'),
+  EMAIL_FROM_NAME: z.string().default('Pahasara UCSC Media'),
+  HEADS_NEED_PEER_APPROVAL: z.string().default('false'),
+})
+
+const skipValidation =
+  process.env.NEXT_PHASE === 'phase-production-build' || process.env.SKIP_ENV_VALIDATION === 'true'
+
+const result = schema.safeParse(process.env)
+
+if (!result.success && !skipValidation) {
+  const issues = result.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n')
+  throw new Error(`Invalid environment variables:\n${issues}\nCopy .env.example to .env and fill it in.`)
+}
+
+const raw = result.success
+  ? result.data
+  : (schema.partial().parse(process.env) as Partial<z.infer<typeof schema>>)
+
+export const env = {
+  databaseUrl: raw.DATABASE_URL ?? '',
+  payloadSecret: raw.PAYLOAD_SECRET ?? '',
+  siteUrl: (raw.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+  allowedDomains: parseAllowedDomains(raw.ALLOWED_EMAIL_DOMAINS),
+  resendApiKey: raw.RESEND_API_KEY || undefined,
+  emailFromAddress: raw.EMAIL_FROM_ADDRESS ?? 'pahasara@ucsc.cmb.ac.lk',
+  emailFromName: raw.EMAIL_FROM_NAME ?? 'Pahasara UCSC Media',
+  headsNeedPeerApproval: raw.HEADS_NEED_PEER_APPROVAL === 'true',
+}

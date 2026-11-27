@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+/* Pahasara brand tokens (docs/03-website-plan.md §2). */
+@theme {
+  --color-px-yellow: #e8d805;
+  --color-px-gold: #c7c60f;
+  --color-px-olive-700: #8c8e09;
+  --color-px-olive-800: #4e4f02;
+  --color-px-olive-900: #313101;
+  --color-px-ink: #0b0b08;
+  --color-px-black: #0e0e0e;
+  --color-px-surface: #17170f;
+  --color-px-muted: #a8a69a;
+  --color-px-paper: #f4f1ea;
+  --color-px-cream: #ebdbc3;
+  --color-px-taupe: #8a8276;
+  --color-px-red: #ac2803;
+  --color-px-maroon: #7a1405;
+
+  --font-display: var(--font-anton), var(--font-gemunu), Impact, sans-serif;
+  --font-sans: var(--font-inter), var(--font-sinhala), system-ui, sans-serif;
+  --font-si-display: var(--font-gemunu), var(--font-sinhala), sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-px-ink);
+    color: var(--color-px-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-px-yellow);
+    outline-offset: 3px;
+  }
+  [lang='si'],
+  [lang='ta'] {
+    line-height: 1.75;
+  }
+}
+
+@utility container-px {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+
+/* Outline display text, as used in the intro deck. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--color-px-cream);
+}
+
+/* Black → olive → yellow campaign gradient. */
+@utility bg-brand-gradient {
+  background: linear-gradient(115deg, #0b0b08 0%, #0b0b08 30%, #313101 58%, #8c8e09 82%, #e8d805 100%);
+}
+
+/* Three stage spotlights from the top, as in the intro deck. */
+@utility bg-spotlights {
+  background:
+    radial-gradient(ellipse 9% 70% at 40% 0%, rgb(235 219 195 / 0.16) 0%, transparent 100%),
+    radial-gradient(ellipse 10% 80% at 50% 0%, rgb(235 219 195 / 0.2) 0%, transparent 100%),
+    radial-gradient(ellipse 9% 70% at 60% 0%, rgb(235 219 195 / 0.16) 0%, transparent 100%),
+    var(--color-px-black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

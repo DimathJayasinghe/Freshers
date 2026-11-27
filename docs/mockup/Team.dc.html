@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team Pahasara</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Gemunu+Libre:wght@600;800&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Sinhala:wght@400;600;800&amp;family=Noto+Sans+Tamil:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accentText,#E8D805)}
+</style>
+</helmet>
+<div style="--bg: #0E0E0E; --surface: #171612; --text: #F4F1EA; --muted: #A8A69A; --line: rgba(235,219,195,.14); --accentText: #E8D805; background: #0E0E0E; color: #F4F1EA; font-family: Inter, 'Noto Sans Sinhala', 'Noto Sans Tamil', system-ui, sans-serif; font-size: 16px; line-height: 1.55; width: 100%; min-height: 100%; overflow-x: hidden">
+
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" dark="{{yes}}" on-theme="{{noop}}" active="home" menu-open="{{no}}" hint-size="100%,76px"></dc-import>
+
+<!-- ============ HERO with spotlights ============ -->
+<section style="background: radial-gradient(ellipse 9% 70% at 40% 0%, rgba(235,219,195,.16) 0%, transparent 100%), radial-gradient(ellipse 10% 80% at 50% 0%, rgba(235,219,195,.2) 0%, transparent 100%), radial-gradient(ellipse 9% 70% at 60% 0%, rgba(235,219,195,.16) 0%, transparent 100%), #0E0E0E">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px) 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 1px">#<span style="color: #E8D805">PAHASARA</span>UCSC</span>
+<h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(64px, 11vw, 150px); line-height: .9; color: #EBDBC3">TEAM PAHASARA</h1>
+<span style="font-family: Anton, sans-serif; font-size: clamp(36px, 5vw, 64px); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #EBDBC3; letter-spacing: 2px">{{termLabel}}</span>
+<p style="margin: 0; max-width: 620px; color: #A8A69A; font-size: 18px">The people leading Pahasara this year, and every avenue head who came before them.</p>
+<div role="group" aria-label="Choose a term" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px">
+<sc-for list="{{terms}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ CURRENT TERM ============ -->
+<sc-if value="{{isCurrent}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="exec-h" style="max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 24px; display: flex; flex-direction: column; gap: 28px">
+<h2 id="exec-h" style="margin: 0; text-align: center; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 40px); line-height: 1.05; color: transparent; -webkit-text-stroke: 1px #EBDBC3; letter-spacing: 1px">LEADING WITH VISION &amp; DRIVING PAHASARA FORWARD</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px">
+<sc-for list="{{exec}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="position: relative; width: 100%; max-width: 280px; aspect-ratio: 4 / 5.3; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; overflow: hidden">
+<span style="position: absolute; top: 14%; left: 0; right: 0; bottom: 0; background: #EBDBC3; border-radius: 22px"></span>
+<img src="{{p.img}}" alt="{{p.name}}" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none">
+</div>
+<span style="font-family: Anton, sans-serif; font-size: 24px; line-height: 1.1; color: #EBDBC3; text-align: center">{{p.upper}}</span>
+<span style="background: #8A8276; color: #0E0E0E; font-family: Anton, sans-serif; font-size: 16px; letter-spacing: .5px; padding: 3px 10px">{{p.roleUpper}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="heads-h" style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(16px, 4vw, 40px) 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #E8D805">NINE AVENUES · NINE HEADS</span>
+<h2 id="heads-h" style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 80px); line-height: 1; color: #EBDBC3">AVENUE HEADS</h2>
+</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 26px; padding-top: 40px">
+<h3 style="margin: 0; text-align: center; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1; color: transparent; -webkit-text-stroke: 1px #EBDBC3; letter-spacing: 1px">{{g.title}}</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; max-width: 1000px; width: 100%; margin: 0 auto">
+<sc-for list="{{g.items}}" as="p" hint-placeholder-count="3">
+<a href="{{p.href}}" style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="position: relative; width: 100%; max-width: 300px; aspect-ratio: 4 / 5.3; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; overflow: hidden">
+<span style="position: absolute; top: 14%; left: 0; right: 0; bottom: 0; background: #EBDBC3; border-radius: 22px"></span>
+<img src="{{p.img}}" alt="{{p.name}}, {{p.avenue}} avenue head" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none">
+</div>
+<span style="font-family: Anton, sans-serif; font-size: 24px; line-height: 1.1; color: #EBDBC3; text-align: center">{{p.upper}}</span>
+<span style="background: #8A8276; color: #0E0E0E; font-family: Anton, sans-serif; font-size: 16px; letter-spacing: .5px; padding: 3px 10px">{{p.roleUpper}}</span>
+<span style="font-size: 13px; font-weight: 600; color: #E8D805">View avenue →</span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<!-- ============ PAST TERM (from CMS archive) ============ -->
+<sc-if value="{{isPast}}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 0; display: flex; flex-direction: column; gap: 28px">
+<div style="background: #171612; border: 1px dashed rgba(235,219,195,.3); border-radius: 16px; padding: 18px 22px; color: #A8A69A; font-size: 15px">Past terms load from the CMS archive (Terms + Appointments). Names and photos for {{termLabel}} still need to be collected.</div>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 40px; color: #EBDBC3">EXECUTIVE COMMITTEE · {{termLabel}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px">
+<sc-for list="{{pastExec}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px; border-radius: 18px; background: #171612">
+<span style="width: 96px; height: 96px; border-radius: 50%; background: #2a2823; display: flex; align-items: center; justify-content: center; font-family: Anton, sans-serif; font-size: 34px; color: #5C564E">?</span>
+<span style="font-family: Anton, sans-serif; font-size: 22px; color: #EBDBC3">[NAME]</span>
+<span style="background: #8A8276; color: #0E0E0E; font-family: Anton, sans-serif; font-size: 15px; padding: 2px 9px">{{r}}</span>
+</div>
+</sc-for>
+</div>
+<h2 style="margin: 16px 0 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 40px; color: #EBDBC3">AVENUE HEADS · {{termLabel}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 20px">
+<sc-for list="{{pastHeads}}" as="r" hint-placeholder-count="9">
+<a href="{{r.href}}" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px; border-radius: 18px; background: #171612">
+<span style="width: 96px; height: 96px; border-radius: 50%; background: #2a2823; display: flex; align-items: center; justify-content: center; font-family: Anton, sans-serif; font-size: 34px; color: #5C564E">?</span>
+<span style="font-family: Anton, sans-serif; font-size: 22px; color: #EBDBC3">[NAME]</span>
+<span style="background: #8A8276; color: #0E0E0E; font-family: Anton, sans-serif; font-size: 15px; padding: 2px 9px">{{r.roleUpper}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<!-- ============ PAST AVENUE HEADS ARCHIVE ============ -->
+<section aria-labelledby="archive-h" style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(16px, 4vw, 40px) 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #E8D805">HALL OF HEADS</span>
+<h2 id="archive-h" style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; color: #EBDBC3">PAST AVENUE HEADS</h2>
+</div>
+<span style="font-size: 14px; color: #A8A69A">Every head, every year. Added by admins at each AGM.</span>
+</div>
+<div style="overflow-x: auto; border: 1px solid rgba(235,219,195,.14); border-radius: 16px">
+<div style="min-width: 860px; display: grid; grid-template-columns: 230px repeat(4, minmax(150px, 1fr))">
+<sc-for list="{{archiveHead}}" as="h" hint-placeholder-count="5">
+<span style="padding: 14px 18px; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #A8A69A; background: #171612; border-bottom: 1px solid rgba(235,219,195,.14)">{{h}}</span>
+</sc-for>
+<sc-for list="{{archive}}" as="row" hint-placeholder-count="9">
+<a href="{{row.href}}" style="padding: 14px 18px; display: flex; align-items: center; gap: 10px; font-weight: 700; border-bottom: 1px solid rgba(235,219,195,.1)">
+<dc-import name="AvenueIcon" slug="{{row.slug}}" size="{{iconSm}}" hint-size="28px,28px"></dc-import>{{row.avenue}}</a>
+<span style="padding: 14px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(235,219,195,.1)">
+<img src="{{row.img}}" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: top; background: #EBDBC3">
+<span style="color: #EBDBC3; font-weight: 600">{{row.current}}</span>
+</span>
+<span style="padding: 14px 18px; color: #6f6b62; border-bottom: 1px solid rgba(235,219,195,.1)">[Name]</span>
+<span style="padding: 14px 18px; color: #6f6b62; border-bottom: 1px solid rgba(235,219,195,.1)">[Name]</span>
+<span style="padding: 14px 18px; color: #6f6b62; border-bottom: 1px solid rgba(235,219,195,.1)">[Name]</span>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ FORMER PRESIDENTS ============ -->
+<section aria-labelledby="pres-h" style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(16px, 4vw, 40px) 0; display: flex; flex-direction: column; gap: 24px">
+<h2 id="pres-h" style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; color: #EBDBC3">PRESIDENTS</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px">
+<sc-for list="{{presidents}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 18px; background: #171612; border: 1px solid rgba(235,219,195,.12)">
+<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}">
+<img src="{{p.img}}" alt="{{p.name}}" style="width: 72px; height: 72px; border-radius: 14px; object-fit: cover; object-position: top; background: #EBDBC3; flex-shrink: 0">
+</sc-if>
+<sc-if value="{{p.noImg}}" hint-placeholder-val="{{ false }}">
+<span style="width: 72px; height: 72px; border-radius: 14px; background: #2a2823; flex-shrink: 0"></span>
+</sc-if>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Anton, sans-serif; font-size: 22px; line-height: 1.1; color: #EBDBC3">{{p.upper}}</span>
+<span style="font-size: 14px; color: #A8A69A">{{p.term}}</span>
+</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(16px, 4vw, 40px)">
+<div style="border-radius: 24px; padding: clamp(32px, 5vw, 56px); background: linear-gradient(115deg, #0B0B08 0%, #0B0B08 30%, #313101 58%, #8C8E09 82%, #E8D805 100%); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+<span style="font-family: Anton, sans-serif; font-size: clamp(36px, 5vw, 64px); line-height: 1; color: #EBDBC3">YOUR NAME COULD BE HERE.</span>
+<span style="color: #D9D6CC; font-size: 17px">Every avenue head started as a fresher at an intro session. Join an avenue this year.</span>
+</div>
+<a href="Main.dc.html#join" style="background: #0B0B08; color: #E8D805; font-weight: 700; padding: 15px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center">Join Pahasara</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'en', term: '2026/27' };
+  }
+  renderVals() {
+    const P = {
+      sahan: '/_blob/7c554d469348a0578a8282a37ff48048', nimsara: '/_blob/f3e084a2ec612be385750db47c5f6c7e',
+      jude: '/_blob/3c6aeea1fa35985fd60478e6235b71d6', gayan: '/_blob/db3f5cd982ad4ebc860d109d8c564e5e',
+      sashik: '/_blob/a74a55e8d3f413d5918ef15473552085', sandamina: '/_blob/8b0b86aebd81fb7a921909c24dc43f97',
+      induwara: '/_blob/9c0b695cfda763feb124cb87dafd6c39', sasiru: '/_blob/48db96b9234306e8cba4b4661c2a039d',
+      dinara: '/_blob/9e5d69a97a7bc863fdc1cdeb9aea8dcf', sukitha: '/_blob/2af1843ee0c7fd8921142ce9b6dd8569',
+      yasiru: '/_blob/c7911d25c2d590ee3f3d3fc270b1ddcc', venuk: '/_blob/3ae8f2a810fa95c33e4eaf6f1522f1af',
+      yasith: '/_blob/46421e17f04370613341dd197537eb7d', safran: '/_blob/083cb3c2f31cd0095dd6a2c06b2ddeb8'
+    };
+    const person = (name, role, img, extra) => ({ name, role, img, upper: name.toUpperCase(), roleUpper: role.toUpperCase(), ...(extra || {}) });
+    const head = (name, avenue, slug, img, file) => person(name, avenue, img, { avenue, slug, href: file + '.dc.html' });
+    const H = {
+      marketing: head('Sashik Thivanka', 'Marketing', 'marketing', P.sashik, 'AvenueMarketing'),
+      events: head('Sandamina De Silva', 'Events', 'events', P.sandamina, 'AvenueEvents'),
+      web: head('Induwara Uthsara', 'Web', 'web', P.induwara, 'AvenueWeb'),
+      designing: head('Sasiru Hesara', 'Designing', 'designing', P.sasiru, 'AvenueDesigning'),
+      announcing: head('Dinara Wickrama', 'Announcing', 'announcing', P.dinara, 'AvenueAnnouncing'),
+      news: head('Sukitha Bovithanthri', 'News & Content', 'news', P.sukitha, 'AvenueNews'),
+      videography: head('Yasiru Lakintha', 'Videography', 'videography', P.yasiru, 'AvenueVideography'),
+      photography: head('Venuk Ransika', 'Photography', 'photography', P.venuk, 'AvenuePhotography'),
+      postproduction: head('Yasith Prabath', 'Post Production', 'postproduction', P.yasith, 'AvenuePostProduction')
+    };
+    const order = ['news', 'photography', 'designing', 'postproduction', 'marketing', 'web', 'announcing', 'events', 'videography'];
+    const termIds = ['2026/27', '2025/26', '2024/25', '2023/24'];
+    const term = this.state.term;
+    const chip = (on) => 'border-radius: 999px; padding: 10px 18px; min-height: 44px; font-family: Anton, sans-serif; font-size: 18px; letter-spacing: 1px; cursor: pointer; border: 1px solid ' + (on ? '#E8D805' : 'rgba(235,219,195,.3)') + '; ' + (on ? 'background: #E8D805; color: #0E0E0E;' : 'background: transparent; color: #EBDBC3;');
+    return {
+      lang: this.state.lang,
+      setLang: (id) => this.setState({ lang: id }),
+      yes: true, no: false, noop: () => {},
+      iconSm: 28,
+      termLabel: term === '2026/27' ? '2026 / 27' : term.replace('/', ' / '),
+      isCurrent: term === '2026/27',
+      isPast: term !== '2026/27',
+      terms: termIds.map((id, i) => ({ label: i === 0 ? id + ' · CURRENT' : id, on: term === id, style: chip(term === id), pick: () => this.setState({ term: id }) })),
+      exec: [person('Sahan Gajanayake', 'President', P.sahan), person('Nimsara Bogahawatta', 'Vice President', P.nimsara), person('Jude Hewagamage', 'Secretary', P.jude), person('Gayan Madusanka', 'Treasurer', P.gayan)],
+      groups: [
+        { title: 'DIGITAL STRATEGISTS & EXECUTIONERS IN ACTION', items: [H.marketing, H.events, H.web] },
+        { title: 'CRAFTING WORDS & GRAPHIC NARRATIVES', items: [H.designing, H.announcing, H.news] },
+        { title: 'FROM LENS TO VISUALS, THE VISUAL STORYTELLERS', items: [H.videography, H.photography, H.postproduction] }
+      ],
+      pastExec: ['PRESIDENT', 'VICE PRESIDENT', 'SECRETARY', 'TREASURER'],
+      pastHeads: order.map((k) => ({ roleUpper: H[k].roleUpper, href: H[k].href })),
+      archiveHead: ['AVENUE', '2026/27 · CURRENT', '2025/26', '2024/25', '2023/24'],
+      archive: order.map((k) => ({ avenue: H[k].avenue, slug: k, href: H[k].href, current: H[k].name, img: H[k].img })),
+      presidents: [
+        { name: 'Sahan Gajanayake', upper: 'SAHAN GAJANAYAKE', term: 'President · 2026/27 (current)', img: P.sahan, hasImg: true, noImg: false },
+        { name: 'Safran Zahim', upper: 'SAFRAN ZAHIM', term: 'Former President · [Term]', img: P.safran, hasImg: true, noImg: false },
+        { name: '', upper: '[NAME]', term: 'Former President · [Term]', img: '', hasImg: false, noImg: true },
+        { name: '', upper: '[NAME]', term: 'Former President · [Term]', img: '', hasImg: false, noImg: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
