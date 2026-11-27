@@ -85,7 +85,10 @@ src/
 
 ## Deploying
 
-See **[`../docs/05-hosting-on-vercel.md`](../docs/05-hosting-on-vercel.md)**: Vercel + Neon Postgres + Vercel Blob, in the Singapore region. Migrations run on every deploy (`npm run vercel-build`). After changing collections, run `npm run migrate:create -- <name>` and commit the file.
+Two supported options. Both use the same migrations: after changing collections, run `npm run migrate:create -- <name>` and commit the file.
+
+- **Vercel:** [`../docs/05-hosting-on-vercel.md`](../docs/05-hosting-on-vercel.md). Vercel + Neon Postgres + Vercel Blob in Singapore. Migrations run in the build (`npm run vercel-build`).
+- **UCSC server (Docker):** [`../docs/06-hosting-on-ucsc-server.md`](../docs/06-hosting-on-ucsc-server.md). `docker-compose.prod.yml` runs the app, Postgres and Caddy (automatic HTTPS); photos go in a Docker volume. Migrations run when the app starts. Day-to-day commands go through `./deploy/pahasara.sh`.
 
 ## Before production (not done yet)
 - [x] Media storage: Vercel Blob adapter (switches on with `BLOB_READ_WRITE_TOKEN`)

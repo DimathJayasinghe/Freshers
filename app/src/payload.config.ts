@@ -19,6 +19,7 @@ import { Terms } from './collections/Terms'
 import { Users } from './collections/Users'
 import { env } from './env'
 import { SiteSettings } from './globals/SiteSettings'
+import { migrations } from './migrations'
 
 // Origins allowed to use the admin/API with cookies (CSRF/CORS):
 // the site URL, every Vercel URL of this deployment, and local dev ports.
@@ -62,6 +63,9 @@ export default buildConfig({
     pool: { connectionString: env.databaseUrl },
     // Local dev pushes schema changes automatically; Vercel/production only ever uses migrations.
     push: process.env.NODE_ENV !== 'production' && !process.env.VERCEL,
+    // Self-hosted (Docker on the UCSC server): apply pending migrations when the server starts.
+    // On Vercel they run in the build step instead (npm run vercel-build).
+    prodMigrations: process.env.VERCEL ? undefined : migrations,
   }),
   // Without RESEND_API_KEY, Payload prints emails to the server console.
   email: env.resendApiKey

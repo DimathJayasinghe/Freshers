@@ -33,6 +33,8 @@ export const Media: CollectionConfig = {
     ],
   },
   upload: {
+    // Self-hosted: MEDIA_DIR=/app/media (a Docker volume). Default: ./media.
+    ...(process.env.MEDIA_DIR ? { staticDir: process.env.MEDIA_DIR } : {}),
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
     focalPoint: true,
     adminThumbnail: 'thumbnail',
