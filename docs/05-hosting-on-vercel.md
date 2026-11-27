@@ -71,7 +71,7 @@ _27 November 2026 · Covers the code in `app/` (Next.js 16 + Payload 3)._
 ### 3. Add the database (Neon)
 1. In the project, open **Storage → Create Database → Neon (Serverless Postgres)**.
 2. Region: **AWS Asia Pacific (Singapore)**. Plan: **Free**.
-3. **Connect** it to the project for **Production and Preview** (and Development if you want). Vercel adds `DATABASE_URL` (pooled) and other `PG*` / `DATABASE_URL_UNPOOLED` variables.
+3. **Connect** it to the project for **Production and Preview** (and Development if you want). Vercel adds `DATABASE_URL` (pooled) and other `PG*` / `DATABASE_URL_UNPOOLED` variables. The app also accepts `POSTGRES_URL` or a `NEON_` prefix (`NEON_DATABASE_URL`). The live project was set up with `vercel integration add neon --prefix NEON --meta region=sin1`, so it doesn't clash with the self-hosting `POSTGRES_*` variables.
 4. In the Neon integration settings, turn on **a separate database branch for each Preview deployment**. Preview links then never touch real data.
 
 ### 4. Add photo storage (Vercel Blob)

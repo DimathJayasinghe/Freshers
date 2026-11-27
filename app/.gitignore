@@ -48,3 +48,8 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Vercel CLI link + pulled env files (secrets)
+.vercel
+.env*.local
+.env.vercel*

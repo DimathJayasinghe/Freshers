@@ -20,10 +20,12 @@ const schema = z.object({
 const skipValidation =
   process.env.NEXT_PHASE === 'phase-production-build' || process.env.SKIP_ENV_VALIDATION === 'true'
 
-// Vercel's Neon integration may name the connection string POSTGRES_URL instead of DATABASE_URL.
+// Vercel's Neon integration may name the connection string POSTGRES_URL, or use a prefix
+// (this project uses NEON_ to avoid clashing with self-hosting POSTGRES_* variables).
 const source = {
   ...process.env,
-  DATABASE_URL: process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined,
+  DATABASE_URL:
+    process.env.DATABASE_URL || process.env.NEON_DATABASE_URL || process.env.POSTGRES_URL || undefined,
 }
 
 const result = schema.safeParse(source)
@@ -54,8 +56,16 @@ const vercelOrigins = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, pr
 export const env = {
   databaseUrl: raw.DATABASE_URL ?? '',
   payloadSecret: raw.PAYLOAD_SECRET ?? '',
-  /** Public site URL: NEXT_PUBLIC_SITE_URL, else this Vercel deployment's URL, else localhost. */
-  siteUrl: (raw.NEXT_PUBLIC_SITE_URL || vercelOrigins[0] || 'http://localhost:3000').replace(/\/$/, ''),
+  /**
+   * Public site URL (Payload's serverURL). Vercel preview deployments always use their own URL,
+   * because NEXT_PUBLIC_SITE_URL is shared with Production. Otherwise: NEXT_PUBLIC_SITE_URL,
+   * else this deployment's Vercel URL, else localhost.
+   */
+  siteUrl: (
+    (process.env.VERCEL_ENV === 'preview' ? vercelOrigins[0] : raw.NEXT_PUBLIC_SITE_URL) ||
+    vercelOrigins[0] ||
+    'http://localhost:3000'
+  ).replace(/\/$/, ''),
   vercelOrigins,
   allowedDomains: parseAllowedDomains(raw.ALLOWED_EMAIL_DOMAINS),
   resendApiKey: raw.RESEND_API_KEY || undefined,
