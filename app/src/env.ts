@@ -24,8 +24,11 @@ const skipValidation =
 // (this project uses NEON_ to avoid clashing with self-hosting POSTGRES_* variables).
 const source = {
   ...process.env,
+  // NEON_DATABASE_URL wins: it only exists when running with production variables
+  // (on Vercel, or locally via `vercel env run -e production`), where the local .env's
+  // DATABASE_URL must never be used by mistake.
   DATABASE_URL:
-    process.env.DATABASE_URL || process.env.NEON_DATABASE_URL || process.env.POSTGRES_URL || undefined,
+    process.env.NEON_DATABASE_URL || process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined,
 }
 
 const result = schema.safeParse(source)

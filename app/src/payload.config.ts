@@ -62,7 +62,8 @@ export default buildConfig({
   db: postgresAdapter({
     pool: { connectionString: env.databaseUrl },
     // Local dev pushes schema changes automatically; Vercel/production only ever uses migrations.
-    push: process.env.NODE_ENV !== 'production' && !process.env.VERCEL,
+    // Never push against the production (Neon) database, even from a local script.
+    push: process.env.NODE_ENV !== 'production' && !process.env.VERCEL && !process.env.NEON_DATABASE_URL,
     // Self-hosted (Docker on the UCSC server): apply pending migrations when the server starts.
     // Opt-in via MIGRATE_ON_START=true (set in the Dockerfile) so a local `npm start` against the
     // dev database never stops at Payload's "dev mode push detected" prompt.
