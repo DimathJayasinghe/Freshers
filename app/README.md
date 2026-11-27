@@ -83,8 +83,12 @@ src/
 └─ env.ts                   validated environment variables
 ```
 
+## Deploying
+
+See **[`../docs/05-hosting-on-vercel.md`](../docs/05-hosting-on-vercel.md)**: Vercel + Neon Postgres + Vercel Blob, in the Singapore region. Migrations run on every deploy (`npm run vercel-build`). After changing collections, run `npm run migrate:create -- <name>` and commit the file.
+
 ## Before production (not done yet)
-- [ ] Media storage: Cloudinary or S3/R2 adapter (local `/media` is development only)
+- [x] Media storage: Vercel Blob adapter (switches on with `BLOB_READ_WRITE_TOKEN`)
 - [ ] Email: set `RESEND_API_KEY` so invites and review notifications are sent
 - [ ] UCSC Google (or Microsoft) sign-in: confirm which provider `stu.ucsc.cmb.ac.lk` uses
 - [ ] Create a migration (`npm run migrate:create`) and run `npm run migrate` on deploy

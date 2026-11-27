@@ -209,7 +209,7 @@ Leaves Pahasara ─▶ Admin sets active = false (login blocked, authorship kept
 |---|---|---|---|
 | `PAYLOAD_SECRET` | Signs CMS sessions/tokens | Hosting env vars (prod / preview / dev differ) | Each AGM (logs everyone out) |
 | `DATABASE_URL` | Postgres connection | Hosting env vars | Each AGM / on leak |
-| `CLOUDINARY_URL` | Image uploads & delivery | Hosting env vars | Each AGM |
+| `BLOB_READ_WRITE_TOKEN` | Photo storage (Vercel Blob), added automatically by Vercel | Vercel env vars | Each AGM (regenerate in Vercel → Storage) |
 | `RESEND_API_KEY` | Invite, review & request emails | Hosting env vars | Each AGM |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | UCSC sign-in | Hosting env vars; OAuth app in the club's Google Cloud project | Each AGM |
 | `TURNSTILE_SECRET_KEY` | Spam protection on public forms | Hosting env vars | Yearly |

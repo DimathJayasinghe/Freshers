@@ -9,7 +9,7 @@ import { parseAllowedDomains } from './lib/studentEmail'
 const schema = z.object({
   DATABASE_URL: z.string().min(1, 'is required (see .env.example)'),
   PAYLOAD_SECRET: z.string().min(32, 'must be at least 32 random characters'),
-  NEXT_PUBLIC_SITE_URL: z.string().default('http://localhost:3000'),
+  NEXT_PUBLIC_SITE_URL: z.string().optional(),
   ALLOWED_EMAIL_DOMAINS: z.string().default('stu.ucsc.cmb.ac.lk,ucsc.cmb.ac.lk'),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM_ADDRESS: z.string().default('pahasara@ucsc.cmb.ac.lk'),
@@ -31,10 +31,17 @@ const raw = result.success
   ? result.data
   : (schema.partial().parse(process.env) as Partial<z.infer<typeof schema>>)
 
+// Vercel system variables (set automatically on every deployment).
+const vercelOrigins = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]
+  .filter((v): v is string => Boolean(v))
+  .map((host) => `https://${host}`)
+
 export const env = {
   databaseUrl: raw.DATABASE_URL ?? '',
   payloadSecret: raw.PAYLOAD_SECRET ?? '',
-  siteUrl: (raw.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+  /** Public site URL: NEXT_PUBLIC_SITE_URL, else this Vercel deployment's URL, else localhost. */
+  siteUrl: (raw.NEXT_PUBLIC_SITE_URL || vercelOrigins[0] || 'http://localhost:3000').replace(/\/$/, ''),
+  vercelOrigins,
   allowedDomains: parseAllowedDomains(raw.ALLOWED_EMAIL_DOMAINS),
   resendApiKey: raw.RESEND_API_KEY || undefined,
   emailFromAddress: raw.EMAIL_FROM_ADDRESS ?? 'pahasara@ucsc.cmb.ac.lk',

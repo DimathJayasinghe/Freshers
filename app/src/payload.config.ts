@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { resendAdapter } from '@payloadcms/email-resend'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -19,9 +20,11 @@ import { Users } from './collections/Users'
 import { env } from './env'
 import { SiteSettings } from './globals/SiteSettings'
 
-// In development Next.js moves to :3001 when :3000 is busy; allow both for admin logins.
+// Origins allowed to use the admin/API with cookies (CSRF/CORS):
+// the site URL, every Vercel URL of this deployment, and local dev ports.
 const allowedOrigins = [
   env.siteUrl,
+  ...env.vercelOrigins,
   ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:3000', 'http://localhost:3001'] : []),
 ].filter((v, i, a) => a.indexOf(v) === i)
 
@@ -57,8 +60,8 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: { connectionString: env.databaseUrl },
-    // Dev pushes schema changes automatically; production uses `npm run migrate`.
-    push: process.env.NODE_ENV !== 'production',
+    // Local dev pushes schema changes automatically; Vercel/production only ever uses migrations.
+    push: process.env.NODE_ENV !== 'production' && !process.env.VERCEL,
   }),
   // Without RESEND_API_KEY, Payload prints emails to the server console.
   email: env.resendApiKey
@@ -72,5 +75,18 @@ export default buildConfig({
   cors: allowedOrigins,
   csrf: allowedOrigins,
   sharp,
-  plugins: [],
+  plugins: [
+    // Vercel Blob for images when BLOB_READ_WRITE_TOKEN is set (Vercel); local /media otherwise.
+    // clientUploads: the browser uploads straight to Blob, avoiding Vercel's 4.5 MB request limit.
+    // disablePayloadAccessControl: images are public, so serve them from Blob's CDN directly.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      alwaysInsertFields: true,
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      clientUploads: true,
+      collections: {
+        media: { prefix: 'media', disablePayloadAccessControl: true },
+      },
+    }),
+  ],
 })
