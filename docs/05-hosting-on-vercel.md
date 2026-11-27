@@ -65,7 +65,7 @@ _27 November 2026 · Covers the code in `app/` (Next.js 16 + Payload 3)._
 3. Settings on the import screen:
    - **Root Directory: `app`** ← important, the Next.js app is in the `app/` folder
    - Framework preset: Next.js (auto-detected). The build command comes from `vercel.json`.
-   - **Node.js version: 22.x** (Project → Settings → Build and Deployment)
+   - **Node.js version: 26.x** (Project → Settings → Build and Deployment). Node 26 is the current LTS and matches `engines` in `package.json`
 4. Don't deploy yet. Click through, or cancel the first build if it starts. It will fail until the database and secrets exist.
 
 ### 3. Add the database (Neon)

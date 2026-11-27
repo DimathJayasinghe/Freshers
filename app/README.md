@@ -7,7 +7,7 @@ The official website and CMS for **Pahasara – UCSC Media**, the media unit of 
 
 ## Run it locally
 
-You need Node.js 22.23.5+ (or 24.22.3+) and Docker Desktop.
+You need **Node.js 26 LTS** (see `.nvmrc`; with NVM for Windows: `nvm install 26` then `nvm use 26`) and Docker Desktop.
 
 ```bash
 cp .env.example .env          # then set PAYLOAD_SECRET (command is in the file)

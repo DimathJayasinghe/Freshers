@@ -40,7 +40,7 @@ Everything needed is already in the repo (`app/`):
 Send this to UCSC's network / systems team (adjust as needed):
 
 > **Request: hosting for the Pahasara (UCSC Media Unit) website**
-> - **VM:** Ubuntu Server 24.04 LTS, **2 vCPU, 4 GB RAM** (+2 GB swap), **40 GB disk** (photos grow over time)
+> - **VM:** Ubuntu Server **26.04 LTS** (24.04 LTS is also fine), **2 vCPU, 4 GB RAM** (+2 GB swap), **40 GB disk** (photos grow over time). Node.js isn't needed on the server: the app runs in Docker on Node 26 LTS
 > - **Access:** SSH with key authentication for 2 Pahasara admins, with `sudo`
 > - **Network:** a public IP (or publication through UCSC's reverse proxy), with inbound **80 and 443** open. Outbound internet for updates, Docker images, npm and Google Fonts. If outbound goes through a proxy, please share its address
 > - **DNS:** `pahasara.ucsc.cmb.ac.lk` → **A record** to the server's public IP (it currently points to the Freshers' Meet app)

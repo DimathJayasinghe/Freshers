@@ -64,8 +64,10 @@ export default buildConfig({
     // Local dev pushes schema changes automatically; Vercel/production only ever uses migrations.
     push: process.env.NODE_ENV !== 'production' && !process.env.VERCEL,
     // Self-hosted (Docker on the UCSC server): apply pending migrations when the server starts.
-    // On Vercel they run in the build step instead (npm run vercel-build).
-    prodMigrations: process.env.VERCEL ? undefined : migrations,
+    // Opt-in via MIGRATE_ON_START=true (set in the Dockerfile) so a local `npm start` against the
+    // dev database never stops at Payload's "dev mode push detected" prompt.
+    // On Vercel migrations run in the build step instead (npm run vercel-build).
+    prodMigrations: process.env.MIGRATE_ON_START === 'true' && !process.env.VERCEL ? migrations : undefined,
   }),
   // Without RESEND_API_KEY, Payload prints emails to the server console.
   email: env.resendApiKey

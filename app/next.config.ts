@@ -7,8 +7,9 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
-  // Self-contained server build for Docker / UCSC hosting (see Dockerfile). Vercel builds its own output.
-  output: process.env.VERCEL ? undefined : 'standalone',
+  // Self-contained server build, only for the Docker image (the Dockerfile sets NEXT_OUTPUT).
+  // Local `npm start` and Vercel use the normal output.
+  output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   images: {
     // Photos stored in Vercel Blob are served from its CDN.
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],

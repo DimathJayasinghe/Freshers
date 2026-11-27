@@ -20,16 +20,31 @@ const schema = z.object({
 const skipValidation =
   process.env.NEXT_PHASE === 'phase-production-build' || process.env.SKIP_ENV_VALIDATION === 'true'
 
-const result = schema.safeParse(process.env)
+// Vercel's Neon integration may name the connection string POSTGRES_URL instead of DATABASE_URL.
+const source = {
+  ...process.env,
+  DATABASE_URL: process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined,
+}
+
+const result = schema.safeParse(source)
 
 if (!result.success && !skipValidation) {
   const issues = result.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n')
-  throw new Error(`Invalid environment variables:\n${issues}\nCopy .env.example to .env and fill it in.`)
+  const help = process.env.VERCEL
+    ? [
+        `On Vercel (${process.env.VERCEL_ENV ?? 'unknown'} environment):`,
+        '  1. Storage → connect a Neon database to this environment (adds DATABASE_URL)',
+        '  2. Settings → Environment Variables → add PAYLOAD_SECRET (48+ random characters)',
+        '  3. Redeploy. Variables are only read when a build starts.',
+        '  Full steps: docs/05-hosting-on-vercel.md',
+      ].join('\n')
+    : 'Copy .env.example to .env (or .env.production on the server) and fill it in.'
+  throw new Error(`Invalid environment variables:\n${issues}\n${help}`)
 }
 
 const raw = result.success
   ? result.data
-  : (schema.partial().parse(process.env) as Partial<z.infer<typeof schema>>)
+  : (schema.partial().parse(source) as Partial<z.infer<typeof schema>>)
 
 // Vercel system variables (set automatically on every deployment).
 const vercelOrigins = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]

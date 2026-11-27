@@ -3,7 +3,9 @@
 #   target "builder" → full source + dependencies, for one-off commands
 #                      (npm run seed / migrate / reset-password) via the `tools` service
 
-FROM node:22.23.5-alpine AS base
+# Node.js 26 = current Active LTS ("Lithium"). The 26-alpine tag picks up LTS security
+# patches on every rebuild; keep it in step with "engines" in package.json.
+FROM node:26-alpine AS base
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -20,7 +22,8 @@ COPY . .
 # NEXT_PUBLIC_* values are baked into the browser bundle at build time.
 ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
-    NEXT_TELEMETRY_DISABLED=1
+    NEXT_TELEMETRY_DISABLED=1 \
+    NEXT_OUTPUT=standalone
 RUN npm run build
 
 # ---- runtime ---------------------------------------------------------------------
@@ -29,7 +32,8 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
-    MEDIA_DIR=/app/media
+    MEDIA_DIR=/app/media \
+    MIGRATE_ON_START=true
 
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 
