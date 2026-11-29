@@ -41,8 +41,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Lint
-        run: npm run lint
+      # Lint is left out on purpose: app/eslint.config.mjs crashes under Next 16
+      # ("Converting circular structure to JSON" from FlatCompat). Add the step back
+      # once the config uses eslint-config-next's native flat export.
 
       - name: Unit tests
         run: npm run test:int
