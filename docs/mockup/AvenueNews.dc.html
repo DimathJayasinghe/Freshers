@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avenue page · Pahasara</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Gemunu+Libre:wght@600;800&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Sinhala:wght@400;600;800&amp;family=Noto+Sans+Tamil:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accentText,#E8D805)}
+</style>
+</helmet>
+<div style="--bg: {{c.bg}}; --surface: {{c.surface}}; --text: {{c.text}}; --muted: {{c.muted}}; --line: {{c.line}}; --accentText: {{c.accentText}}; --glow: {{c.glow}}; background: var(--bg, #0B0B08); color: var(--text, #F4F1EA); font-family: Inter, 'Noto Sans Sinhala', 'Noto Sans Tamil', system-ui, sans-serif; font-size: 16px; line-height: 1.55; width: 100%; min-height: 100%; overflow-x: hidden">
+
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" dark="{{isDark}}" on-theme="{{toggleTheme}}" active="{{a.slug}}" menu-open="{{no}}" hint-size="100%,76px"></dc-import>
+
+<!-- ============ HERO ============ -->
+<section style="background: radial-gradient(ellipse 70% 90% at 90% 100%, var(--glow, rgba(140,142,9,.45)) 0%, transparent 60%), var(--bg, #0B0B08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px clamp(16px, 4vw, 40px) clamp(48px, 6vw, 88px); display: flex; flex-direction: column; gap: clamp(28px, 4vw, 48px)">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: var(--muted, #A8A69A); display: flex; gap: 8px; flex-wrap: wrap">
+<a href="Main.dc.html">Home</a><span aria-hidden="true">/</span><a href="Main.dc.html#avenues">Avenues</a><span aria-hidden="true">/</span><span aria-current="page" style="color: var(--text, #F4F1EA)">{{a.name}}</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 5vw, 64px)">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 16px">
+<dc-import name="AvenueIcon" slug="{{a.slug}}" size="{{heroIcon}}" hint-size="64px,64px"></dc-import>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--accentText, #E8D805)">AVENUE {{a.num}} / 09</span>
+</div>
+<h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: .92; text-transform: uppercase">{{a.name}}</h1>
+<p style="margin: 0; font-family: Anton, sans-serif; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; color: var(--accentText, #E8D805); text-transform: uppercase">{{a.tagline}}</p>
+<p style="margin: 0; max-width: 560px; font-size: 18px; color: var(--muted, #A8A69A)">{{a.line}}</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px">
+<a href="#join-avenue" style="background: #E8D805; color: #0B0B08; font-weight: 700; padding: 15px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center">Join this avenue</a>
+<a href="#work" style="border: 1.5px solid var(--text, #F4F1EA); font-weight: 600; padding: 15px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center">See our work</a>
+</div>
+</div>
+<figure style="flex: 1 1 380px; margin: 0; min-width: 0; max-width: 540px">
+<div style="aspect-ratio: 5 / 4; border-radius: 18px; background: {{a.bg}}; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<img src="{{a.heroImg}}" alt="{{a.heroAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: absolute; top: 18px; left: 18px; width: 26px; height: 26px; border-top: 2px solid #E8D805; border-left: 2px solid #E8D805"></span>
+<span style="position: absolute; top: 18px; right: 18px; width: 26px; height: 26px; border-top: 2px solid #E8D805; border-right: 2px solid #E8D805"></span>
+<span style="position: absolute; bottom: 18px; left: 18px; width: 26px; height: 26px; border-bottom: 2px solid #E8D805; border-left: 2px solid #E8D805"></span>
+<span style="position: absolute; bottom: 18px; right: 18px; width: 26px; height: 26px; border-bottom: 2px solid #E8D805; border-right: 2px solid #E8D805"></span>
+<span style="font-size: 13px; letter-spacing: 2px; color: rgba(244,241,234,.75)">{{a.heroLabel}}</span>
+</div>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- ============ AVENUE SWITCHER ============ -->
+<nav aria-label="All avenues" style="border-top: 1px solid var(--line, rgba(244,241,234,.12)); border-bottom: 1px solid var(--line, rgba(244,241,234,.12))">
+<div style="max-width: 1240px; margin: 0 auto; padding: 16px clamp(16px, 4vw, 40px); display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{switcher}}" as="s" hint-placeholder-count="9">
+<a href="{{s.href}}" aria-current="{{s.current}}" style="{{s.style}}">{{s.num}} {{s.name}}</a>
+</sc-for>
+</div>
+</nav>
+
+<!-- ============ ABOUT ============ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px) 0; display: flex; flex-wrap: wrap; gap: 24px 64px">
+<h2 style="flex: 1 1 300px; margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">ABOUT THE AVENUE</h2>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.6">{{a.about}}</p>
+<p style="margin: 0; font-size: 15px; color: var(--muted, #A8A69A)">{{a.about2}}</p>
+</div>
+</section>
+
+<!-- ============ WHAT WE DO ============ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 40px) 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--accentText, #E8D805)">WHAT {{a.short}} DOES</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">WHAT WE DO</h2>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px">
+<sc-for list="{{a.activities}}" as="t" hint-placeholder-count="6">
+<li style="background: var(--surface, #17170F); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Anton, sans-serif; font-size: 26px; line-height: 1; color: var(--accentText, #E8D805)">{{t.n}}</span>
+<span style="font-weight: 700; font-size: 19px">{{t.title}}</span>
+<span style="font-size: 15px; color: var(--muted, #A8A69A)">{{t.body}}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<!-- ============ FEATURED WORK ============ -->
+<section id="work" style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px) 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">FEATURED WORK</h2>
+<a href="Main.dc.html#coverage" style="font-weight: 600; color: var(--accentText, #E8D805)">All {{a.name}} work →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px">
+<sc-for list="{{work}}" as="w" hint-placeholder-count="6">
+<a href="#" style="display: flex; flex-direction: column; gap: 10px">
+<div style="aspect-ratio: 4 / 3; border-radius: 14px; background: #17170F; position: relative; overflow: hidden">
+<img src="{{w.img}}" alt="{{w.title}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: absolute; top: 14px; left: 14px; background: rgba(11,11,8,.78); color: #E8D805; font-size: 12px; font-weight: 600; letter-spacing: 1px; padding: 5px 11px; border-radius: 999px">{{a.workLabel}}</span>
+</div>
+<span style="font-weight: 700; font-size: 17px">{{w.title}}</span>
+<span style="font-size: 13px; color: var(--muted, #A8A69A)">{{w.meta}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- ============ SKILLS + TEAM ============ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px) 0; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 380px; min-width: 0; background: var(--surface, #17170F); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 36px; line-height: 1">SKILLS YOU'LL BUILD</h2>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-for list="{{a.skills}}" as="k" hint-placeholder-count="6">
+<span style="border: 1px solid var(--line, rgba(244,241,234,.12)); border-radius: 999px; padding: 8px 16px; font-size: 15px">{{k}}</span>
+</sc-for>
+</div>
+<span style="font-size: 14px; color: var(--muted, #A8A69A)">You learn on real UCSC events, alongside seniors in the avenue.</span>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; background: var(--surface, #17170F); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 36px; line-height: 1">THE TEAM · 2026/27</h2>
+<a href="Team.dc.html" style="font-size: 14px; font-weight: 600; color: var(--accentText, #E8D805)">Full team →</a>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap">
+<sc-for list="{{leads}}" as="l" hint-placeholder-count="1">
+<a href="Team.dc.html" style="display: flex; align-items: center; gap: 18px; flex: 1 1 260px">
+<span style="width: 104px; height: 104px; border-radius: 22px; background: #EBDBC3; overflow: hidden; flex-shrink: 0; display: flex; align-items: flex-end; justify-content: center"><img src="{{l.img}}" alt="{{l.name}}" style="height: 118%; width: auto; max-width: none"></span>
+<span style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Anton, sans-serif; font-size: 28px; line-height: 1.05">{{l.upper}}</span>
+<span style="align-self: flex-start; background: #8A8276; color: #0E0E0E; font-family: Anton, sans-serif; font-size: 14px; letter-spacing: .5px; padding: 2px 9px">{{l.role}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<sc-for list="{{crew}}" as="m" hint-placeholder-count="8">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 64px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #2b2a20"></span>
+<span style="font-size: 11px; color: var(--muted, #A8A69A)">[Member]</span>
+</span>
+</sc-for>
+</div>
+<div style="border-top: 1px solid var(--line, rgba(244,241,234,.12)); padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: var(--muted, #A8A69A)">
+<span style="font-weight: 700; letter-spacing: 2px; font-size: 12px">PAST HEADS</span>
+<span>2025/26 · [Name]</span>
+<span>2024/25 · [Name]</span>
+<span>2023/24 · [Name]</span>
+<a href="Team.dc.html" style="font-weight: 600; color: var(--accentText, #E8D805)">Hall of heads →</a>
+</div>
+</div>
+</section>
+
+<!-- ============ FROM THE BLOG ============ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--accentText, #E8D805)">WRITTEN BY THE AVENUE</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">FROM THE BLOG</h2>
+</div>
+<a href="#" style="font-weight: 600; color: var(--accentText, #E8D805)">All {{a.name}} posts →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+<a href="#" style="display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line, rgba(244,241,234,.12)); border-radius: 16px; padding: 14px 14px 20px">
+<div style="aspect-ratio: 16 / 9; border-radius: 10px; background: {{p.bg}}"></div>
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #0B0B08; background: #E8D805; padding: 4px 10px; border-radius: 999px">{{a.upper}}</span>
+<span style="font-weight: 700; font-size: 19px; line-height: 1.3">[Post title]</span>
+<span style="font-size: 14px; color: var(--muted, #A8A69A)">By [Author] · [Date] · [n] min read</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- ============ JOIN / SERVICE ============ -->
+<section id="join-avenue" style="background: linear-gradient(115deg, #0B0B08 0%, #0B0B08 30%, #313101 58%, #8C8E09 82%, #E8D805 100%); color: #F4F1EA">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #E8D805">2026/27 INTAKE</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: .95; text-transform: uppercase">Join {{a.name}}.</h2>
+<p style="margin: 0; max-width: 480px; font-size: 18px; color: #D9D6CC">Choose {{a.name}} as one of your avenues when you apply to Pahasara. No experience needed.</p>
+<a href="Main.dc.html#join" style="align-self: flex-start; background: #E8D805; color: #0B0B08; font-weight: 700; padding: 15px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center">Apply to Pahasara</a>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: rgba(11,11,8,.88); border: 1px solid rgba(232,216,5,.35); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Anton, sans-serif; font-size: 28px; line-height: 1.1; text-transform: uppercase">{{a.service}}</span>
+<span style="font-size: 15px; color: #A8A69A">{{a.serviceBody}}</span>
+<a href="{{a.serviceHref}}" style="align-self: flex-start; border: 1.5px solid #E8D805; color: #E8D805; font-weight: 700; padding: 12px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center">{{a.serviceCta}}</a>
+</div>
+</div>
+</section>
+
+<!-- ============ PREV / NEXT ============ -->
+<nav aria-label="Previous and next avenue" style="max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="{{prev.href}}" style="display: flex; flex-direction: column; gap: 4px; min-height: 44px">
+<span style="font-size: 13px; color: var(--muted, #A8A69A)">← Previous avenue</span>
+<span style="font-family: Anton, sans-serif; font-size: 28px; line-height: 1">{{prev.num}} {{prev.upper}}</span>
+</a>
+<a href="{{next.href}}" style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-height: 44px">
+<span style="font-size: 13px; color: var(--muted, #A8A69A)">Next avenue →</span>
+<span style="font-family: Anton, sans-serif; font-size: 28px; line-height: 1">{{next.num}} {{next.upper}}</span>
+</a>
+</nav>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"avenue":{"editor":"enum","options":["news","photography","designing","postproduction","marketing","web","announcing","events","videography"],"default":"news"},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'en', theme: null };
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const dark = theme === 'dark';
+    const c = dark
+      ? { bg: '#0B0B08', surface: '#17170F', text: '#F4F1EA', muted: '#A8A69A', line: 'rgba(244,241,234,.12)', accentText: '#E8D805', glow: 'rgba(140,142,9,.45)' }
+      : { bg: '#F4F1EA', surface: '#EAE6DB', text: '#0B0B08', muted: '#5C5A4E', line: 'rgba(11,11,8,.14)', accentText: '#4E4F02', glow: 'rgba(232,216,5,.35)' };
+    const g = {
+      olive: 'linear-gradient(150deg, #1c1c14 0%, #313101 55%, #6f6f03 100%)',
+      red: 'linear-gradient(200deg, #2a1209 0%, #7A1405 60%, #AC2803 100%)',
+      gold: 'linear-gradient(160deg, #0B0B08 0%, #4E4F02 70%, #C7C60F 100%)',
+      ash: 'linear-gradient(140deg, #17170F 0%, #2b2a20 50%, #5C5A4E 100%)',
+      amber: 'linear-gradient(170deg, #1a0f06 0%, #4a2a08 60%, #b07a18 100%)',
+      night: 'linear-gradient(130deg, #101010 0%, #22221A 50%, #313101 100%)'
+    };
+    const A = [
+      { slug: 'news', name: 'News & Content', short: 'NEWS & CONTENT', file: 'AvenueNews', bg: g.ash, heroLabel: 'PHOTO · WRITERS AT WORK',
+        tagline: 'The words behind every frame.',
+        line: 'Event news, stories, captions and the Pahasara blog, in English, සිංහල and தமிழ்.',
+        about: "News & Content is Pahasara's newsroom. The avenue turns every event we cover into something people can read: news reports, feature stories, interviews, captions and the copy behind our social posts.",
+        about2: 'Writers work in English, Sinhala and Tamil, and the avenue edits and publishes the Pahasara blog, reviewing posts from every other avenue before they go live.',
+        activities: [['Event news & recaps', 'Timely reports and recaps for the events Pahasara covers.'], ['Features & interviews', 'Longer stories about the people, clubs and achievements of UCSC.'], ['Captions & social copy', 'The words that go with every album, reel and poster.'], ['The Pahasara blog', 'Editing, scheduling and publishing posts from all nine avenues.'], ['Trilingual content', 'Writing and translating across English, සිංහල and தமிழ்.'], ['Editorial standards', 'Fact-checking, style and credit rules for everything we publish.']],
+        skills: ['News writing', 'Feature writing', 'Interviewing', 'Copy editing', 'Translation', 'SEO basics'],
+        workLabel: 'ARTICLE', service: 'Need a write-up for your event?', serviceBody: 'Request coverage and tick "Article" to get an event story on your event page and the blog.', serviceCta: 'Request coverage', serviceHref: 'Main.dc.html#request' },
+      { slug: 'photography', name: 'Photography', short: 'PHOTOGRAPHY', file: 'AvenuePhotography', bg: g.olive, heroLabel: 'PHOTO · PHOTOGRAPHER ON THE FLOOR',
+        tagline: 'Every moment, framed.',
+        line: 'Event coverage, portraits and curated albums, every frame credited.',
+        about: 'Photography is the eye of Pahasara. Photographers cover lectures, ceremonies, cultural nights, sports meets and club events across UCSC, then work with Post Production to deliver curated, credited albums.',
+        about2: 'New members learn on the job alongside experienced shooters, from first event to running a coverage team.',
+        activities: [['Event coverage', 'Ceremonies, conferences, cultural nights, sports and club events.'], ['Curated albums', 'The best frames from every event, published with credits.'], ['Portraits & profiles', 'Committee, speaker and team photos for UCSC clubs.'], ['Quick-turn social', 'Fast selects during an event for same-day posts.'], ['Photo walks & practice', 'Sessions to build skills and try new techniques.'], ['The photo archive', "Keeping UCSC's event photography organised and findable."]],
+        skills: ['Composition', 'Low-light shooting', 'Event workflow', 'Portraiture', 'Visual storytelling', 'Gear handling'],
+        workLabel: 'ALBUM', service: 'Need photographers for your event?', serviceBody: 'Tell us the date, venue and what you need at least 7 days ahead.', serviceCta: 'Request coverage', serviceHref: 'Main.dc.html#request' },
+      { slug: 'designing', name: 'Designing', short: 'DESIGNING', file: 'AvenueDesigning', bg: g.gold, heroLabel: 'ARTWORK · CAMPAIGN POSTERS',
+        tagline: 'The look of every event.',
+        line: 'Posters, countdowns, social creatives and the Pahasara look.',
+        about: 'Designing creates the visual identity of Pahasara and the events it supports: announcement posters, countdown series, festive greetings, thumbnails and full event branding.',
+        about2: 'Designers keep the Pahasara look consistent across Facebook, Instagram, YouTube and this website.',
+        activities: [['Event posters', 'Announcements and key visuals for UCSC events.'], ['Social creatives', 'Countdowns, carousels, story frames and reel covers.'], ['Festive & greeting cards', 'Poya, Deepavali and other celebrations, in three languages.'], ['Event branding', 'Logos, colours and templates for flagship events.'], ['Thumbnails & covers', 'YouTube thumbnails, album covers and blog artwork.'], ['Brand guardianship', 'Keeping the Pahasara identity consistent everywhere.']],
+        skills: ['Layout', 'Typography', 'Colour', 'Branding', 'Illustration', 'Sinhala & Tamil type'],
+        workLabel: 'POSTER', service: 'Need artwork for your event?', serviceBody: 'Request coverage and tick "Design" for posters, social creatives or event branding.', serviceCta: 'Request design', serviceHref: 'Main.dc.html#request' },
+      { slug: 'postproduction', name: 'Post Production', short: 'POST PRODUCTION', file: 'AvenuePostProduction', bg: g.night, heroLabel: 'STILL · EDIT SUITE',
+        tagline: 'Where raw footage becomes the story.',
+        line: 'Photo and video editing, colour grading, sound and motion.',
+        about: 'Post Production turns raw photos and footage into finished work. Editors cull and retouch albums, cut aftermovies and highlight reels, grade colour, mix sound and add motion graphics.',
+        about2: 'The avenue sets the consistent Pahasara finish on everything we release, and keeps source files organised for the archive.',
+        activities: [['Photo culling & retouching', 'Selecting and finishing the best frames for each album.'], ['Aftermovies & highlights', 'Cutting the story of an event into a few minutes.'], ['Colour grading', 'A consistent, cinematic Pahasara look.'], ['Sound & music', 'Clean audio, mixing and licensed music.'], ['Motion graphics & titles', 'Animated titles, lower thirds and intros.'], ['Delivery & archiving', 'Exports for every platform and an organised source archive.']],
+        skills: ['Editing rhythm', 'Colour grading', 'Retouching', 'Audio mixing', 'Motion design', 'File management'],
+        workLabel: 'EDIT', service: 'Need an aftermovie?', serviceBody: 'Request videography and post production together, at least 14 days ahead.', serviceCta: 'Request coverage', serviceHref: 'Main.dc.html#request' },
+      { slug: 'marketing', name: 'Marketing', short: 'MARKETING', file: 'AvenueMarketing', bg: g.red, heroLabel: 'PHOTO · CAMPAIGN PLANNING',
+        tagline: 'Getting the work seen.',
+        line: 'Social media, campaigns, media partnerships and reach.',
+        about: "Marketing makes sure Pahasara's work reaches people. The avenue runs the social media calendar, plans campaigns like the recruitment countdown, and builds media partnerships with clubs and sponsors.",
+        about2: 'It also tracks what our audience responds to across Facebook, Instagram, YouTube and LinkedIn, and feeds that back to every avenue.',
+        activities: [['Social media', 'Planning and scheduling posts across every Pahasara channel.'], ['Campaigns', 'Recruitment drives, event countdowns and launches.'], ['Media partnerships', 'Partnering with clubs, events and sponsors.'], ['Audience insights', 'Reading analytics and sharing what works.'], ['Brand voice', 'Keeping our tone warm, inclusive and consistent.'], ['Promotion for clubs', 'Helping UCSC events reach the right people.']],
+        skills: ['Content strategy', 'Copywriting', 'Analytics', 'Partnerships', 'Scheduling', 'Community management'],
+        workLabel: 'CAMPAIGN', service: 'Want Pahasara as your media partner?', serviceBody: 'We partner with UCSC clubs and events for coverage and promotion.', serviceCta: 'Partner with us', serviceHref: 'Main.dc.html#request' },
+      { slug: 'web', name: 'Web', short: 'WEB', file: 'AvenueWeb', bg: g.olive, heroLabel: 'SCREEN · LIVE SCOREBOARD',
+        tagline: 'Pahasara, online and live.',
+        line: 'This website, live event hubs and the tools behind them.',
+        about: "Web builds and runs Pahasara's digital platforms: this website and its CMS, live event microsites like the UoC Freshers' Meet scores hub, and the tools other avenues use.",
+        about2: "It's where UCSC's computing students put their skills to work for the media unit, and hand over clean, documented code to the next committee.",
+        activities: [['Website & CMS', 'Building and maintaining this site and its content system.'], ['Live event hubs', 'Scoreboards, schedules and leaderboards for live events.'], ['Internal tools', 'Coverage requests, crew schedules and member accounts.'], ['UI & UX design', 'Designing interfaces with the Designing avenue.'], ['Performance & accessibility', 'Fast, accessible pages on every phone.'], ['Docs & handover', 'Documented systems that survive every AGM.']],
+        skills: ['Next.js & React', 'TypeScript', 'UI/UX', 'Databases', 'DevOps', 'Accessibility'],
+        workLabel: 'BUILD', service: 'Need a live hub for your event?', serviceBody: 'Live scores, schedules and leaderboards for sports meets, quizzes and competitions.', serviceCta: 'Talk to the Web team', serviceHref: 'Main.dc.html#request' },
+      { slug: 'announcing', name: 'Announcing', short: 'ANNOUNCING', file: 'AvenueAnnouncing', bg: g.amber, heroLabel: 'PHOTO · COMPÈRE ON STAGE',
+        tagline: 'The voice of Pahasara.',
+        line: 'Compering, voice-overs, presenting and live commentary.',
+        about: 'Announcing gives Pahasara its voice. Announcers compère events, present video segments, record voice-overs for reels and aftermovies, and commentate live at sports meets and streams.',
+        about2: 'Announcers work in English, Sinhala and Tamil, and train together to build confidence on stage and on mic.',
+        activities: [['Compering & MC', 'Hosting ceremonies, nights and competitions.'], ['Voice-overs', 'Narration for reels, aftermovies and promos.'], ['On-camera presenting', 'Presenting Pahasara video segments.'], ['Live commentary', 'Calling the action at sports meets and streams.'], ['Interviews', 'Talking to speakers, winners and organisers.'], ['Scripting & rehearsal', 'Preparing scripts and running practice sessions.']],
+        skills: ['Public speaking', 'Voice control', 'Scripting', 'Interviewing', 'Improvisation', 'Trilingual delivery'],
+        workLabel: 'VOICE', service: 'Need a compère for your event?', serviceBody: 'Request coverage and tick "Announcing" for an MC, presenter or commentator.', serviceCta: 'Request an announcer', serviceHref: 'Main.dc.html#request' },
+      { slug: 'events', name: 'Events', short: 'EVENTS', file: 'AvenueEvents', bg: g.gold, heroLabel: 'PHOTO · CREW BRIEFING',
+        tagline: 'Behind every successful shoot.',
+        line: "Pahasara's own events, crew planning and logistics.",
+        about: "Events organises Pahasara's own programmes, such as the introductory session, workshops and the AGM, and coordinates the logistics behind every coverage: schedules, crew assignments, equipment and on-site planning.",
+        about2: 'It handles incoming coverage requests so every other avenue can focus on its craft.',
+        activities: [['Pahasara events', 'Intro sessions, workshops, the AGM and team days.'], ['Coverage planning', 'Reviewing coverage requests and planning each shoot.'], ['Crew scheduling', 'Assigning the right people from each avenue.'], ['Equipment & logistics', 'Gear, venues, passes and transport.'], ['Workshops & training', 'Skill sessions run with the other avenues.'], ['Member engagement', 'Keeping the Pahasara family connected.']],
+        skills: ['Planning', 'Coordination', 'Budgeting', 'Leadership', 'Communication', 'Problem solving'],
+        workLabel: 'EVENT', service: 'Organising an event at UCSC?', serviceBody: 'The Events avenue reviews every coverage request and assigns a crew.', serviceCta: 'Request coverage', serviceHref: 'Main.dc.html#request' },
+      { slug: 'videography', name: 'Videography', short: 'VIDEOGRAPHY', file: 'AvenueVideography', bg: g.red, heroLabel: 'STILL · CAMERA ON A GIMBAL',
+        tagline: 'UCSC, in motion.',
+        line: 'Filming events, live streams, reels and short films.',
+        about: 'Videography captures UCSC in motion. Videographers film events from ceremonies and conferences to musical evenings like රීඩ් හැන්දෑව, run live streams, and shoot reels and short films.',
+        about2: 'Footage goes to Post Production, and finished films go to the Pahasara YouTube channel and event pages.',
+        activities: [['Event filming', 'Single and multi-camera coverage of UCSC events.'], ['Live streaming', 'Streaming ceremonies, finals and AGMs.'], ['Reels & shorts', 'Vertical video for Instagram and Facebook.'], ['Aftermovie shooting', 'Capturing the moments that tell the story.'], ['Interviews & documentaries', 'Longer pieces about people and clubs.'], ['Full-length recordings', 'Complete recordings for the archive.']],
+        skills: ['Camera operation', 'Framing & movement', 'Lighting', 'Audio capture', 'Multi-cam', 'Live production'],
+        workLabel: 'FILM', service: 'Need your event filmed?', serviceBody: 'Request videography at least 14 days ahead. Live streams need a venue check.', serviceCta: 'Request coverage', serviceHref: 'Main.dc.html#request' }
+    ];
+    const idx = Math.max(0, A.findIndex((x) => x.slug === (this.props.avenue || 'news')));
+    const decorate = (x, i) => ({ ...x, num: String(i + 1).padStart(2, '0'), href: x.file + '.dc.html', upper: x.name.toUpperCase() });
+    const a0 = decorate(A[idx], idx);
+    const a = { ...a0, activities: a0.activities.map(([title, body], i) => ({ title, body, n: String(i + 1).padStart(2, '0') })) };
+    const prevI = (idx + 8) % 9;
+    const nextI = (idx + 1) % 9;
+    const chip = (on) => 'border-radius: 999px; padding: 9px 15px; min-height: 40px; box-sizing: border-box; display: flex; align-items: center; font-size: 14px; font-weight: 600; border: 1px solid ' + (on ? '#E8D805' : c.line) + '; ' + (on ? 'background: #E8D805; color: #0B0B08;' : 'background: transparent;');
+    const B = (id) => '/_blob/' + id;
+    const HEADS = {
+      news: ['Sukitha Bovithanthri', '2af1843ee0c7fd8921142ce9b6dd8569'], photography: ['Venuk Ransika', '3ae8f2a810fa95c33e4eaf6f1522f1af'],
+      designing: ['Sasiru Hesara', '48db96b9234306e8cba4b4661c2a039d'], postproduction: ['Yasith Prabath', '46421e17f04370613341dd197537eb7d'],
+      marketing: ['Sashik Thivanka', 'a74a55e8d3f413d5918ef15473552085'], web: ['Induwara Uthsara', '9c0b695cfda763feb124cb87dafd6c39'],
+      announcing: ['Dinara Wickrama', '9e5d69a97a7bc863fdc1cdeb9aea8dcf'], events: ['Sandamina De Silva', '8b0b86aebd81fb7a921909c24dc43f97'],
+      videography: ['Yasiru Lakintha', 'c7911d25c2d590ee3f3d3fc270b1ddcc']
+    };
+    const HERO = {
+      news: ['a9af3743261c66058d2aededb04ffe54', 'Delegates talking at ICTer 2026'],
+      photography: ['179b798b4b5f73f2984a1bfad0f670ff', "Wrestling at the Freshers' Championship"],
+      designing: ['6ef39129ac67e3bc4aa7c78065f5a9e3', 'Awurudu 2025 entrance arch at the UOC grounds'],
+      postproduction: ['78f6880521da77d6dafdfadf36b6c099', "Dancers at Reid Handawa '25"],
+      marketing: ['f511100eaab3d4c7f9eace560499de88', "UCSC champions at Champions' Night '25"],
+      web: ['d59cf87cca66001ee33dc17b2778bc22', "UCSC team celebrating at the Freshers' Championship closing ceremony"],
+      announcing: ['38544a975ccf0b651455ae656e1e82cd', 'Presenters on the Padura live broadcast set'],
+      events: ['a7594f1381cbaf02ab3f45d4174d2949', 'Pahasara members at the AGM 2025/26'],
+      videography: ['ba8e55250085f2f44aa27f9ac77ca846', 'A stage drama at the New Arts Theatre']
+    };
+    const hd = HEADS[a.slug];
+    a.heroImg = B(HERO[a.slug][0]);
+    a.heroAlt = HERO[a.slug][1];
+    const EV = [
+      ["Freshers' Championship · Closing", '12 Jan 2026 · New Arts Theatre', 'd59cf87cca66001ee33dc17b2778bc22'],
+      ["Reid Handawa '25", '30 Jan 2026 · New Arts Theatre', '78f6880521da77d6dafdfadf36b6c099'],
+      ['ICTer 2026 · Conference', 'November 2026 · Cinnamon Life', 'ebdd002759e2240e9d8a3766541724b0'],
+      ['Rotaract UCSC · 5th Installation', '[Date] · New Arts Theatre', '4d2b5711326bfad9fa7064114f7c3a10'],
+      ['Battle of the Coders 2026', '2 Jul 2026 · UOC Grounds', '960a00d1b57347103c2e3487c2e7daa5'],
+      ["Champions' Night '25", '13 Feb 2026 · UCFM Tower', 'f511100eaab3d4c7f9eace560499de88'],
+      ['UCSC Pirith Ceremony 2026', 'June 2026 · UCSC premises', '4a6ba180b3979aa5feaf088d1f8cac0c'],
+      ["Avenora '22", '6 Jun 2026 · UCSC', '421616de0bb934197c611eb72708b807'],
+      ['CSSL GenZ Chapter · AGM 2026', '9 Jun 2026 · New Arts Theatre', 'eb0f241a6e3ff440d52ba65c216d3041'],
+      ['ML Opsidian · IEEE Student Branch', 'July 2026 · UCSC', '24be58f8ef06aa091f687fd8541c2d0d']
+    ];
+    const work = [0, 1, 2, 3, 4, 5].map((k) => { const e = EV[(idx + k) % EV.length]; return { title: e[0], meta: e[1], img: B(e[2]) }; });
+    return {
+      c,
+      a,
+      lang: this.state.lang,
+      setLang: (id) => this.setState({ lang: id }),
+      isDark: dark,
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+      no: false,
+      heroIcon: 64,
+      switcher: A.map((x, i) => { const d = decorate(x, i); return { name: d.name, num: d.num, href: d.href, current: i === idx ? 'page' : 'false', style: chip(i === idx) }; }),
+      work,
+      posts: [{ bg: g.night }, { bg: g.olive }, { bg: g.amber }],
+      leads: [{ name: hd[0], upper: hd[0].toUpperCase(), role: 'AVENUE HEAD · 2026/27', img: B(hd[1]) }],
+      crew: [1, 2, 3, 4, 5, 6, 7, 8],
+      prev: decorate(A[prevI], prevI),
+      next: decorate(A[nextI], nextI)
+    };
+  }
+}
+</script>
+</body>
+</html>

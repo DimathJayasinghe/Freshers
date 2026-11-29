@@ -1,0 +1,98 @@
+# Production stack for the UCSC server. Don't run this file directly; use the wrapper,
+# which loads .env.production:
+#
+#   ./deploy/pahasara.sh up -d --build              # start / update app + database
+#   ./deploy/pahasara.sh --profile https up -d       # also start Caddy (HTTPS on 80/443)
+#   ./deploy/pahasara.sh run --rm tools seed         # one-off: seed content
+#   ./deploy/pahasara.sh run --rm tools reset-password -- someone@stu.ucsc.cmb.ac.lk
+#
+# See ../docs/06-hosting-on-ucsc-server.md
+name: pahasara
+
+x-database-url: &database-url postgres://${POSTGRES_USER:-pahasara}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}@db:5432/${POSTGRES_DB:-pahasara}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pahasara}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-pahasara}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # No "ports": the database is reachable only from the app containers.
+
+  app:
+    build:
+      context: .
+      target: runner
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in .env.production}
+    image: pahasara-web:latest
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      DATABASE_URL: *database-url
+      MEDIA_DIR: /app/media
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    # Only on the server's loopback: Caddy (or UCSC's own reverse proxy) sits in front.
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ['https']
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env.production}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+  # One-off maintenance commands (full source + dev dependencies).
+  tools:
+    build:
+      context: .
+      target: builder
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+    image: pahasara-web-tools:latest
+    profiles: ['tools']
+    user: '1001:1001'
+    env_file: .env.production
+    environment:
+      DATABASE_URL: *database-url
+      MEDIA_DIR: /app/media
+      NODE_ENV: production
+      HOME: /tmp
+      SEED_ASSETS_DIR: /seed-assets
+    volumes:
+      - media:/app/media
+      - ../docs/assets-from-intro-deck:/seed-assets:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ['npm', 'run']
+
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:

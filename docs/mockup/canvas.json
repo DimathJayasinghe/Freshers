@@ -1,0 +1,31 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-27T21:10:00+05:30" },
+  "title": "Pahasara Homepage Mockup",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 5400, "title": "Homepage — Desktop", "expand": "fill", "is_interactive": true },
+    "Mobile.dc.html": { "x": 1520, "y": 0, "w": 390, "h": 10600, "title": "Homepage — Mobile (390)", "is_interactive": true },
+    "Brand.dc.html": { "x": 1990, "y": 0, "w": 1200, "h": 1180, "title": "Brand sheet" },
+    "Header.dc.html": { "x": 3270, "y": 0, "w": 1440, "h": 640, "title": "Header — Avenues dropdown open", "is_interactive": true },
+    "Footer.dc.html": { "x": 3270, "y": 760, "w": 1440, "h": 480, "title": "Footer" },
+    "AvenueIcon.dc.html": { "x": 3270, "y": 1360, "w": 980, "h": 130, "title": "Avenue icons" },
+    "Team.dc.html": { "x": 4790, "y": 0, "w": 1440, "h": 5600, "title": "Team — current team & past avenue heads", "expand": "fill", "is_interactive": true },
+    "AvenueNews.dc.html": { "x": 0, "y": 11200, "w": 1440, "h": 4300, "title": "Avenue 01 — News & Content (template)", "expand": "fill", "is_interactive": true },
+    "AvenuePhotography.dc.html": { "x": 1520, "y": 11200, "w": 1440, "h": 4300, "title": "Avenue 02 — Photography", "expand": "fill", "is_interactive": true },
+    "AvenueDesigning.dc.html": { "x": 3040, "y": 11200, "w": 1440, "h": 4300, "title": "Avenue 03 — Designing", "expand": "fill", "is_interactive": true },
+    "AvenuePostProduction.dc.html": { "x": 0, "y": 15620, "w": 1440, "h": 4300, "title": "Avenue 04 — Post Production", "expand": "fill", "is_interactive": true },
+    "AvenueMarketing.dc.html": { "x": 1520, "y": 15620, "w": 1440, "h": 4300, "title": "Avenue 05 — Marketing", "expand": "fill", "is_interactive": true },
+    "AvenueWeb.dc.html": { "x": 3040, "y": 15620, "w": 1440, "h": 4300, "title": "Avenue 06 — Web", "expand": "fill", "is_interactive": true },
+    "AvenueAnnouncing.dc.html": { "x": 0, "y": 20040, "w": 1440, "h": 4300, "title": "Avenue 07 — Announcing", "expand": "fill", "is_interactive": true },
+    "AvenueEvents.dc.html": { "x": 1520, "y": 20040, "w": 1440, "h": 4300, "title": "Avenue 08 — Events", "expand": "fill", "is_interactive": true },
+    "AvenueVideography.dc.html": { "x": 3040, "y": 20040, "w": 1440, "h": 4300, "title": "Avenue 09 — Videography", "expand": "fill", "is_interactive": true }
+  },
+  "order": ["Main.dc.html", "Mobile.dc.html", "Brand.dc.html", "Header.dc.html", "Footer.dc.html", "AvenueIcon.dc.html", "Team.dc.html", "AvenueNews.dc.html", "AvenuePhotography.dc.html", "AvenueDesigning.dc.html", "AvenuePostProduction.dc.html", "AvenueMarketing.dc.html", "AvenueWeb.dc.html", "AvenueAnnouncing.dc.html", "AvenueEvents.dc.html", "AvenueVideography.dc.html"],
+  "notes": {
+    "about": { "x": 1990, "y": 1300, "w": 520, "text": "Pahasara mockup v0.3. Real team, photos, logo and events from the Freshers Intro 2026 deck. [Brackets] are facts still to confirm (past heads, some event dates, photo credits). Avenue descriptions are drafts for each avenue head to edit. Tweaks on the Desktop artboard: dark/light, LIVE strip, intake state, and 'avenuesMenu' to show the dropdown open. In Play: Avenues menu, Team link, term switcher, coverage filters and prev/next links all work.", "fill": "orange" },
+    "avenuesTitle": { "x": 0, "y": 10900, "text": "THE NINE AVENUE PAGES", "kind": "title1", "maxW": 4480 }
+  },
+  "designSystems": []
+}

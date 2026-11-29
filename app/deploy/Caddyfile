@@ -1,0 +1,15 @@
+# Caddy gets and renews a free HTTPS certificate (Let's Encrypt) automatically.
+# Needs: SITE_DOMAIN's DNS pointing at this server, and ports 80 + 443 open to the internet.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+
+	reverse_proxy app:3000
+}

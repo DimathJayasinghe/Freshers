@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pahasara – UCSC Media · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Gemunu+Libre:wght@600;800&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Sinhala:wght@400;600;800&amp;family=Noto+Sans+Tamil:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accentText,#E8D805)}
+</style>
+</helmet>
+<div style="--bg: {{c.bg}}; --surface: {{c.surface}}; --surface2: {{c.surface2}}; --text: {{c.text}}; --muted: {{c.muted}}; --line: {{c.line}}; --accentText: {{c.accentText}}; --glow: {{c.glow}}; background: var(--bg, #0B0B08); color: var(--text, #F4F1EA); font-family: Inter, 'Noto Sans Sinhala', 'Noto Sans Tamil', system-ui, sans-serif; font-size: 16px; line-height: 1.55; width: 100%; min-height: 100%; overflow-x: hidden">
+
+<!-- ============ HEADER (shared component) ============ -->
+<dc-import name="Header" compact="{{compact}}" lang="{{lang}}" on-lang="{{setLang}}" dark="{{isDark}}" on-theme="{{toggleTheme}}" active="home" menu-open="{{menuOpen}}" hint-size="100%,76px"></dc-import>
+
+<!-- ============ LIVE STRIP ============ -->
+<sc-if value="{{showLive}}" hint-placeholder-val="{{ true }}">
+<a href="#" style="display: block; background: var(--surface, #17170F); border-bottom: 1px solid var(--line, rgba(244,241,234,.12))">
+<div style="max-width: 1240px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 15px">
+<span style="background: #AC2803; color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; padding: 4px 10px 4px 8px; border-radius: 999px; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span>LIVE</span>
+<span style="font-weight: 600">UoC Freshers' Meet</span>
+<span style="color: var(--muted, #A8A69A)">Scores, fixtures and the faculty leaderboard, updated by our crew</span>
+<span style="margin-left: auto; font-weight: 600; color: var(--accentText, #E8D805)">Open live hub →</span>
+</div>
+</a>
+</sc-if>
+
+<!-- ============ HERO ============ -->
+<!-- Full-width photo slideshow. Slides are picked and ordered in the CMS (Site settings → Homepage hero). -->
+<section aria-roledescription="carousel" aria-label="Highlights from Pahasara coverage" style="position: relative; height: clamp(640px, 62vw, 860px); display: flex; align-items: flex-end; overflow: hidden; background: #0E0E0E; color: #F4F1EA">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
+<img src="{{s.src}}" alt="{{s.alt}}" aria-hidden="{{s.hidden}}" style="{{s.style}}">
+</sc-for>
+<span style="position: absolute; inset: 0; background: linear-gradient(to top, #0B0B08 0%, rgba(11,11,8,.55) 42%, rgba(11,11,8,.08) 100%)"></span>
+<span style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(11,11,8,.82) 0%, rgba(11,11,8,.25) 55%, rgba(11,11,8,0) 100%)"></span>
+<div style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 140px clamp(16px, 4vw, 40px) 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #E8D805">{{hero.eyebrow}}</span>
+<h1 style="margin: 0; font-family: {{hero.font}}; font-weight: 400; font-size: clamp(56px, 9vw, 128px); line-height: .92; letter-spacing: .5px; text-transform: uppercase">{{hero.line1}}<br><span style="color: #E8D805">{{hero.line2}}</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: clamp(17px, 1.6vw, 20px); color: rgba(244,241,234,.86)">{{hero.body}}</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px">
+<a href="#coverage" style="background: #E8D805; color: #0B0B08; font-weight: 700; padding: 15px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center">{{hero.cta1}}</a>
+<a href="#avenues" style="border: 1.5px solid #F4F1EA; color: #F4F1EA; font-weight: 600; padding: 15px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center">Our avenues</a>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<button type="button" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(244,241,234,.35); background: rgba(11,11,8,.45); color: #F4F1EA; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+</button>
+<button type="button" onClick="{{prevSlide}}" aria-label="Previous photo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(244,241,234,.35); background: rgba(11,11,8,.45); color: #F4F1EA; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" onClick="{{nextSlide}}" aria-label="Next photo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(244,241,234,.35); background: rgba(11,11,8,.45); color: #F4F1EA; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<div role="group" aria-label="Choose photo" style="display: flex; align-items: center">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="6">
+<button type="button" onClick="{{d.pick}}" aria-label="{{d.label}}" aria-current="{{d.on}}" style="height: 44px; padding: 0 4px; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center"><span style="{{d.bar}}"></span></button>
+</sc-for>
+</div>
+<span style="margin-left: auto; font-size: 14px; font-weight: 600; color: #EBDBC3">{{slideCaption}} →</span>
+</div>
+</div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section aria-label="Pahasara in numbers" style="border-top: 1px solid var(--line, rgba(244,241,234,.12)); border-bottom: 1px solid var(--line, rgba(244,241,234,.12))">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px clamp(16px, 4vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 28px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: Anton, sans-serif; font-size: clamp(40px, 5vw, 60px); line-height: 1; color: var(--accentText, #E8D805)">{{s.n}}</span>
+<span style="font-size: 14px; color: var(--muted, #A8A69A)">{{s.label}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- ============ LATEST COVERAGE ============ -->
+<section id="coverage" style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px)">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--accentText, #E8D805)">FROM THE LENS</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1">LATEST COVERAGE</h2>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px">
+<sc-for list="{{shownEvents}}" as="e" hint-placeholder-count="6">
+<a href="#" style="display: flex; flex-direction: column; gap: 14px">
+<div style="aspect-ratio: 4 / 3; border-radius: 14px; background: {{e.bg}}; position: relative; overflow: hidden">
+<img src="{{e.img}}" alt="{{e.title}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: absolute; top: 14px; left: 14px; background: rgba(11,11,8,.78); color: #E8D805; font-size: 12px; font-weight: 600; letter-spacing: 1px; padding: 5px 11px; border-radius: 999px">{{e.cat}}</span>
+<span style="position: absolute; bottom: 14px; right: 14px; color: rgba(244,241,234,.7); font-size: 11px; letter-spacing: 2px; display: flex; align-items: center; gap: 6px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+{{e.media}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: var(--muted, #A8A69A)">{{e.date}}</span>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 700">{{e.title}}</h3>
+<p style="margin: 0; font-size: 15px; color: var(--muted, #A8A69A)">{{e.sub}}</p>
+</div>
+</a>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; margin-top: 44px">
+<a href="#" style="border: 1.5px solid var(--line, rgba(244,241,234,.12)); font-weight: 600; padding: 13px 24px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center">Browse all coverage by year →</a>
+</div>
+</section>
+
+<!-- ============ OUR AVENUES ============ -->
+<section id="avenues" style="background: var(--surface, #17170F)">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--accentText, #E8D805)">NINE AVENUES, ONE CREW</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1">OUR AVENUES</h2>
+</div>
+<p style="margin: 0; max-width: 520px; color: var(--muted, #A8A69A)">Pahasara works through nine avenues. Each has its own lead, crew and craft, and together they cover every UCSC event from first poster to final film.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px">
+<sc-for list="{{avenues}}" as="v" hint-placeholder-count="9">
+<a href="{{v.href}}" style="background: var(--bg, #0B0B08); border: 1px solid var(--line, rgba(244,241,234,.12)); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-height: 230px; box-sizing: border-box">
+<span style="display: flex; justify-content: space-between; align-items: flex-start">
+<dc-import name="AvenueIcon" slug="{{v.slug}}" size="{{iconSize}}" hint-size="48px,48px"></dc-import>
+<span style="font-family: Anton, sans-serif; font-size: 28px; line-height: 1; color: var(--muted, #A8A69A)">{{v.num}}</span>
+</span>
+<h3 style="margin: 4px 0 0; font-size: 22px; font-weight: 700">{{v.name}}</h3>
+<p style="margin: 0; font-size: 15px; color: var(--muted, #A8A69A)">{{v.line}}</p>
+<span style="margin-top: auto; font-size: 15px; font-weight: 600; color: var(--accentText, #E8D805)">Explore {{v.name}} →</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section id="videos" style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--accentText, #E8D805)">FEATURED FILM</span>
+<a href="#" aria-label="Play රීඩ් හැන්දෑව 2024 — Ahasin Eha" style="aspect-ratio: 16 / 9; border-radius: 16px; background: linear-gradient(135deg, #0B0B08 0%, #2a1209 50%, #7A1405 100%); display: flex; align-items: center; justify-content: center; position: relative">
+<span style="width: 84px; height: 84px; border-radius: 50%; background: #E8D805; color: #0B0B08; display: flex; align-items: center; justify-content: center">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+</span>
+<span style="position: absolute; left: 20px; bottom: 16px; font-size: 12px; letter-spacing: 2px; color: rgba(244,241,234,.75)">YOUTUBE EMBED · 3:37</span>
+</a>
+<h3 style="margin: 0; font-family: 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15">රීඩ් හැන්දෑව 2024 <span style="font-family: Inter, sans-serif; font-weight: 600; font-size: 22px; color: var(--muted, #A8A69A)">· Ahasin Eha</span></h3>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 8px; font-family: Anton, sans-serif; font-weight: 400; font-size: 40px; line-height: 1">ON YOUTUBE</h2>
+<sc-for list="{{series}}" as="p" hint-placeholder-count="4">
+<a href="#" style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 12px; border: 1px solid var(--line, rgba(244,241,234,.12))">
+<span style="width: 84px; height: 52px; border-radius: 8px; background: {{p.bg}}; flex-shrink: 0"></span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-weight: 600; font-size: 16px">{{p.title}}</span>
+<span style="font-size: 13px; color: var(--muted, #A8A69A)">{{p.meta}}</span>
+</span>
+</a>
+</sc-for>
+<a href="#" style="margin-top: 6px; font-weight: 600; color: var(--accentText, #E8D805)">1.43K subscribers · Subscribe →</a>
+</div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section id="join" style="background: linear-gradient(115deg, #0B0B08 0%, #0B0B08 30%, #313101 58%, #8C8E09 82%, #E8D805 100%); color: #F4F1EA">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #E8D805">2026/27 INTAKE</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .95">JOIN THE<br>FAMILY.</h2>
+<p style="margin: 0; max-width: 500px; font-size: 18px; color: #D9D6CC">A family where creativity is shared, ideas are welcomed, and every voice matters. No camera needed, just curiosity. Pick one or two avenues when you apply.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="5">
+<span style="border: 1px solid rgba(244,241,234,.3); border-radius: 999px; padding: 6px 14px; font-size: 14px">{{r}}</span>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: rgba(11,11,8,.88); border: 1px solid rgba(232,216,5,.35); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{intakeOpen}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 14px; color: #A8A69A">Applications close in</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{countdown}}" as="t" hint-placeholder-count="3">
+<div style="background: #17170F; border-radius: 12px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1; color: #E8D805">{{t.n}}</span>
+<span style="font-size: 11px; letter-spacing: 2px; color: #A8A69A">{{t.u}}</span>
+</div>
+</sc-for>
+</div>
+<a href="#" style="background: #E8D805; color: #0B0B08; font-weight: 700; padding: 15px 24px; border-radius: 999px; text-align: center; min-height: 48px; box-sizing: border-box">Apply to Pahasara</a>
+<span style="font-size: 13px; color: #A8A69A">Intro session · 26 Nov 2026 · 5:00 PM · [Venue]</span>
+</sc-if>
+<sc-if value="{{intakeClosed}}" hint-placeholder-val="{{ false }}">
+<span style="font-family: Anton, sans-serif; font-size: 32px; line-height: 1.1">INTAKE CLOSED</span>
+<span style="font-size: 15px; color: #A8A69A">We recruit once a year. Leave your UCSC email and we'll tell you when the next intake opens.</span>
+<label for="notify" style="font-size: 13px; font-weight: 600">UCSC email</label>
+<input id="notify" type="email" placeholder="you@stu.ucsc.cmb.ac.lk" style="background: #17170F; border: 1px solid rgba(244,241,234,.2); color: #F4F1EA; border-radius: 12px; padding: 13px 14px; font-size: 15px; font-family: inherit; min-height: 48px; box-sizing: border-box">
+<button type="button" style="background: #E8D805; color: #0B0B08; font-weight: 700; padding: 14px 24px; border-radius: 999px; border: 0; font-size: 16px; font-family: inherit; cursor: pointer; min-height: 48px">Notify me</button>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- ============ REQUEST COVERAGE ============ -->
+<section id="request" style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--accentText, #E8D805)">FOR ORGANISERS</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1">ORGANISING AN EVENT AT UCSC?</h2>
+<p style="margin: 0; color: var(--muted, #A8A69A); max-width: 460px">Clubs, societies, staff and the Students' Union can request photography, video, design, live streams and write-ups. Tell us at least 7 days ahead (14 for video).</p>
+<a href="#" style="align-self: flex-start; background: #E8D805; color: #0B0B08; font-weight: 700; padding: 15px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center">Request coverage</a>
+</div>
+<ol style="flex: 999 1 520px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="background: var(--surface, #17170F); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1; color: var(--accentText, #E8D805)">{{s.n}}</span>
+<span style="font-weight: 700; font-size: 18px">{{s.title}}</span>
+<span style="font-size: 15px; color: var(--muted, #A8A69A)">{{s.body}}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<!-- ============ ORGANISERS ============ -->
+<section aria-label="Organisers we cover" style="border-top: 1px solid var(--line, rgba(244,241,234,.12))">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px clamp(16px, 4vw, 40px); display: flex; align-items: center; flex-wrap: wrap; gap: 14px 40px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--muted, #A8A69A)">WE'VE COVERED</span>
+<sc-for list="{{orgs}}" as="o" hint-placeholder-count="5">
+<span style="font-weight: 700; font-size: 17px; opacity: .8">{{o}}</span>
+</sc-for>
+</div>
+</section>
+
+<!-- ============ FOOTER (shared component) ============ -->
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Look"},"showLive":{"editor":"boolean","default":true,"section":"State"},"intakeOpen":{"editor":"boolean","default":true,"section":"State"},"avenuesMenu":{"editor":"boolean","default":false,"section":"State"},"compact":{"editor":"boolean","default":false,"section":"Layout"},"$preview":{"width":1440,"height":5400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'en', theme: null, filter: 'All', slide: 0, playing: true };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.state.playing !== false) this.setState({ slide: ((this.state.slide || 0) + 1) % 6 });
+    }, 6000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const dark = theme === 'dark';
+    const c = dark
+      ? { bg: '#0B0B08', surface: '#17170F', surface2: '#22221A', text: '#F4F1EA', muted: '#A8A69A', line: 'rgba(244,241,234,.12)', accentText: '#E8D805', glow: 'rgba(140,142,9,.45)' }
+      : { bg: '#F4F1EA', surface: '#EAE6DB', surface2: '#FFFFFF', text: '#0B0B08', muted: '#5C5A4E', line: 'rgba(11,11,8,.14)', accentText: '#4E4F02', glow: 'rgba(232,216,5,.35)' };
+
+    const heroes = {
+      en: { eyebrow: 'UCSC MEDIA UNIT · SINCE [YEAR]', line1: 'We capture', line2: 'UCSC.', font: "Anton, sans-serif", body: 'Photography, film, design and stories from every lecture hall, stage and sports ground on Reid Avenue, by the students of UCSC.', cta1: 'Explore coverage', cta2: 'Request coverage' },
+      si: { eyebrow: 'UCSC මාධ්‍ය ඒකකය', line1: 'අපි UCSC', line2: 'රූගත කරමු.', font: "'Gemunu Libre', 'Noto Sans Sinhala', sans-serif", body: 'රීඩ් මාවතේ සෑම දේශන ශාලාවකම, වේදිකාවකම සහ ක්‍රීඩා පිටියකම කතාව, UCSC සිසුන් අතින්.', cta1: 'ආවරණ බලන්න', cta2: 'ආවරණයක් ඉල්ලන්න' },
+      ta: { eyebrow: 'UCSC ஊடகப் பிரிவு', line1: 'UCSC-ஐ', line2: 'பதிவு செய்கிறோம்.', font: "'Noto Sans Tamil', sans-serif", body: 'ரீட் அவென்யூவின் ஒவ்வொரு மண்டபம், மேடை மற்றும் விளையாட்டு மைதானத்திலிருந்தும் புகைப்படங்கள், காணொளிகள் மற்றும் கதைகள்.', cta1: 'பதிவுகளைப் பார்க்க', cta2: 'பதிவைக் கோருங்கள்' }
+    };
+    const lang = this.state.lang;
+    const pill = (on) => 'border: 0; border-radius: 999px; padding: 6px 12px; min-height: 32px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; ' + (on ? 'background: #E8D805; color: #0B0B08;' : 'background: transparent; color: inherit;');
+    const langs = [['en', 'EN'], ['si', 'සිං'], ['ta', 'தமி']].map(([id, label]) => ({ label, on: lang === id, style: pill(lang === id), pick: () => this.setState({ lang: id }) }));
+
+    const g = {
+      olive: 'linear-gradient(150deg, #1c1c14 0%, #313101 55%, #6f6f03 100%)',
+      red: 'linear-gradient(200deg, #2a1209 0%, #7A1405 60%, #AC2803 100%)',
+      gold: 'linear-gradient(160deg, #0B0B08 0%, #4E4F02 70%, #C7C60F 100%)',
+      ash: 'linear-gradient(140deg, #17170F 0%, #2b2a20 50%, #5C5A4E 100%)',
+      amber: 'linear-gradient(170deg, #1a0f06 0%, #4a2a08 60%, #b07a18 100%)',
+      night: 'linear-gradient(130deg, #101010 0%, #22221A 50%, #313101 100%)'
+    };
+    const B = (id) => '/_blob/' + id;
+    const credit = '';
+    const ALT = {
+      closing: "UCSC team celebrating with trophies at the Freshers' Championship closing ceremony",
+      reid: "Dancers performing on stage at Reid Handawa '25",
+      icter: 'Kandyan dancers performing at ICTer 2026',
+      champs: "UCSC sports champions with trophies at Champions' Night '25",
+      drama: 'Two actors in costume during a stage drama at the New Arts Theatre',
+      avenora: "Dancers on stage at Avenora '22"
+    };
+    const SLIDES = [
+      { src: B('d59cf87cca66001ee33dc17b2778bc22'), alt: ALT.closing, caption: "Freshers' Championship · Closing Ceremony" },
+      { src: B('78f6880521da77d6dafdfadf36b6c099'), alt: ALT.reid, caption: "Reid Handawa '25" },
+      { src: B('ebdd002759e2240e9d8a3766541724b0'), alt: ALT.icter, caption: 'ICTer 2026' },
+      { src: B('f511100eaab3d4c7f9eace560499de88'), alt: ALT.champs, caption: "Champions' Night '25" },
+      { src: B('ba8e55250085f2f44aa27f9ac77ca846'), alt: ALT.drama, caption: 'Stage drama · New Arts Theatre' },
+      { src: B('421616de0bb934197c611eb72708b807'), alt: ALT.avenora, caption: "Avenora '22" }
+    ];
+    const cur = (this.state.slide || 0) % SLIDES.length;
+    const playing = this.state.playing !== false;
+    const go = (i) => this.setState({ slide: (i + SLIDES.length) % SLIDES.length });
+    const slides = SLIDES.map((s, i) => ({ ...s, hidden: i === cur ? 'false' : 'true', style: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 1s ease, transform 8s ease-out; opacity: ' + (i === cur ? '1' : '0') + '; transform: scale(' + (i === cur ? '1.05' : '1') + ')' }));
+    const dots = SLIDES.map((s, i) => ({ label: 'Show photo ' + (i + 1) + ': ' + s.caption, on: i === cur ? 'true' : 'false', pick: () => go(i), bar: 'display: block; height: 4px; border-radius: 999px; transition: all .3s; width: ' + (i === cur ? '40px' : '20px') + '; background: ' + (i === cur ? '#E8D805' : 'rgba(255,255,255,.4)') }));
+    const events = [
+      { title: "Freshers' Championship · Closing Ceremony", sub: 'UCSC lifts the trophies at the inter-faculty Freshers\' Championship.', cat: 'FRESHERS', date: '12 Jan 2026 · New Arts Theatre', media: 'ALBUM', credit, bg: g.gold, img: B('d59cf87cca66001ee33dc17b2778bc22') },
+      { title: "Reid Handawa '25", sub: "UCSC's musical night on Reid Avenue, every act on camera.", cat: 'STAGE EVENTS', date: '30 Jan 2026 · New Arts Theatre', media: 'ALBUM + FILMS', credit, bg: g.amber, img: B('78f6880521da77d6dafdfadf36b6c099') },
+      { title: 'ICTer 2026 · International Conference', sub: 'Keynotes, sessions and the cultural show at the 26th ICTer.', cat: 'UCSC EVENTS', date: 'November 2026 · Cinnamon Life', media: 'ALBUM + REEL', credit, bg: g.olive, img: B('ebdd002759e2240e9d8a3766541724b0') },
+      { title: 'Rotaract UCSC · 5th Installation Ceremony', sub: 'The new Rotaract board takes office.', cat: 'CLUB EVENTS', date: '[Date] · New Arts Theatre', media: 'ALBUM', credit, bg: g.night, img: B('4d2b5711326bfad9fa7064114f7c3a10') },
+      { title: "Freshers' Championship · Wrestling", sub: 'Ringside at the UOC Indoor Gymnasium.', cat: 'SPORTS', date: '20 Dec 2025 · UOC Indoor Gymnasium', media: 'ALBUM', credit, bg: g.red, img: B('179b798b4b5f73f2984a1bfad0f670ff') },
+      { title: 'පැදුර · Padura', sub: 'An open-air night of music, streamed live by Pahasara.', cat: 'LIVE BROADCAST', date: '[Date] · UCSC premises', media: 'LIVE STREAM', credit, bg: g.night, img: B('38544a975ccf0b651455ae656e1e82cd') },
+      { title: "Champions' Night '25", sub: "Celebrating UCSC's sporting champions of the year.", cat: 'MILESTONES', date: '13 Feb 2026 · UCFM Tower', media: 'ALBUM', credit, bg: g.ash, img: B('f511100eaab3d4c7f9eace560499de88') },
+      { title: 'Battle of the Coders 2026', sub: 'The computing faculties face off on the cricket field.', cat: 'SPORTS', date: '2 Jul 2026 · UOC Grounds', media: 'ALBUM', credit, bg: g.olive, img: B('960a00d1b57347103c2e3487c2e7daa5') },
+      { title: 'UCSC Pirith Ceremony 2026', sub: 'A night of blessings and tradition at UCSC.', cat: 'UCSC EVENTS', date: 'June 2026 · UCSC premises', media: 'ALBUM', credit, bg: g.amber, img: B('4a6ba180b3979aa5feaf088d1f8cac0c') }
+    ];
+    const cats = ['All', 'Freshers', 'UCSC Events', 'Club Events', 'Sports', 'Stage Events', 'Live Broadcast', 'Milestones'];
+    const filter = this.state.filter;
+    const fstyle = (on) => 'border-radius: 999px; padding: 9px 16px; min-height: 40px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; border: 1px solid ' + (on ? '#E8D805' : c.line) + '; ' + (on ? 'background: #E8D805; color: #0B0B08;' : 'background: transparent; color: ' + c.text + ';');
+    const filters = cats.map((label) => ({ label, on: filter === label, style: fstyle(filter === label), pick: () => this.setState({ filter: label }) }));
+    const shownEvents = filter === 'All' ? events : events.filter((e) => e.cat.toLowerCase() === filter.toLowerCase());
+
+    return {
+      c,
+      slides,
+      dots,
+      playing,
+      paused: !playing,
+      playLabel: playing ? 'Pause slideshow' : 'Play slideshow',
+      togglePlay: () => this.setState({ playing: !playing }),
+      prevSlide: () => go(cur - 1),
+      nextSlide: () => go(cur + 1),
+      slideCaption: SLIDES[cur].caption,
+      compact: !!this.props.compact,
+      wide: !this.props.compact,
+      showLive: this.props.showLive ?? true,
+      intakeOpen: this.props.intakeOpen ?? true,
+      intakeClosed: !(this.props.intakeOpen ?? true),
+      hero: heroes[lang],
+      lang,
+      setLang: (id) => this.setState({ lang: id }),
+      isDark: dark,
+      menuOpen: !!this.props.avenuesMenu,
+      iconSize: 48,
+      avenues: [
+        ['news', 'News & Content', 'Event news, stories, captions and the blog, in English, සිංහල and தமிழ்.', 'AvenueNews.dc.html'],
+        ['photography', 'Photography', 'Event coverage, portraits and curated albums, every frame credited.', 'AvenuePhotography.dc.html'],
+        ['designing', 'Designing', 'Posters, countdowns, social creatives and the Pahasara look.', 'AvenueDesigning.dc.html'],
+        ['postproduction', 'Post Production', 'Photo and video editing, colour grading, sound and motion.', 'AvenuePostProduction.dc.html'],
+        ['marketing', 'Marketing', 'Social media, campaigns, media partnerships and reach.', 'AvenueMarketing.dc.html'],
+        ['web', 'Web', 'This website, live event hubs and the tools behind them.', 'AvenueWeb.dc.html'],
+        ['announcing', 'Announcing', 'Compering, voice-overs, presenting and live commentary.', 'AvenueAnnouncing.dc.html'],
+        ['events', 'Events', "Pahasara's own events, crew planning and logistics.", 'AvenueEvents.dc.html'],
+        ['videography', 'Videography', 'Filming events, live streams, reels and short films.', 'AvenueVideography.dc.html']
+      ].map(([slug, name, line, href], i) => ({ slug, name, line, href, num: String(i + 1).padStart(2, '0') })),
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+      themeLabel: dark ? 'Switch to light mode' : 'Switch to dark mode',
+      stats: [
+        { n: '17K+', label: 'Facebook followers' },
+        { n: '271', label: 'Instagram posts' },
+        { n: '80', label: 'Films on YouTube' },
+        { n: '[#]', label: 'Events covered since [YEAR]' }
+      ],
+      filters,
+      shownEvents,
+      crafts: [
+        { title: 'Photography', body: 'Curated event albums, every frame credited to the crew who shot it.', isPhoto: true },
+        { title: 'Videography', body: 'Aftermovies, highlight reels and full-length recordings.', isVideo: true },
+        { title: 'Graphic design', body: 'Posters, countdowns and campaign artwork for UCSC events.', isDesign: true },
+        { title: 'Writing', body: 'Event stories and features in English, සිංහල and தமிழ்.', isWrite: true },
+        { title: 'Web & live', body: 'Live scoreboards, streams and event microsites.', isLive: true }
+      ],
+      series: [
+        { title: 'රීඩ් හැන්දෑව 2024', meta: 'Playlist · 9 performances', bg: g.amber },
+        { title: "Freshers' Welcome · Abhidaara", meta: 'Playlist · 2017', bg: g.red },
+        { title: 'UCSC Batch Songs', meta: '15th batch song · 87K views', bg: g.olive },
+        { title: 'Annual General Meetings', meta: 'Full recordings', bg: g.night }
+      ],
+      roles: ['News & Content', 'Photography', 'Designing', 'Post Production', 'Marketing', 'Web', 'Announcing', 'Events', 'Videography'],
+      countdown: [{ n: '06', u: 'DAYS' }, { n: '12', u: 'HOURS' }, { n: '40', u: 'MINS' }],
+      steps: [
+        { n: '01', title: 'Send a request', body: 'Event, date, venue and what you need: photos, video, design or a live stream.' },
+        { n: '02', title: 'We assign a crew', body: 'Track your request status by email as we confirm photographers, videographers and designers.' },
+        { n: '03', title: 'Get your coverage', body: 'A curated album, film and story on your event page, ready to share.' }
+      ],
+      orgs: ['ICTer', 'ISACA Student Group', 'IEEE Student Branch', 'IEEE WIE', "UCSC Students' Union"]
+    };
+  }
+}
+</script>
+</body>
+</html>

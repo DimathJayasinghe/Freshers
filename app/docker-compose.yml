@@ -1,0 +1,23 @@
+# Local development database for Pahasara Web.
+#   npm run db:up    -> starts Postgres on localhost:5432
+#   npm run db:down  -> stops it (data is kept in the pgdata volume)
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pahasara
+      POSTGRES_PASSWORD: pahasara_dev_only
+      POSTGRES_DB: pahasara
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U pahasara -d pahasara']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
